@@ -5,14 +5,15 @@
 /*
  * Neutrals are a warm stone ramp, not zinc: the page stays pure white, and the
  * warmth comes from the ink and rules, the way print reads on white stock.
- * The accent is a deep ink blue rather than a bright UI blue.
+ * The accent is navy: it colours section headlines and group titles, so the page
+ * carries one clear hue without leaving white.
  */
 :root {
   --paper: 255 255 255;
   --ink: 28 25 23;
   --muted: 120 113 108;
   --hairline: 231 229 228;
-  --accent: 30 64 175;
+  --accent: 30 58 95;
   --theme-transition: 0.2s ease-in-out;
 }
 
@@ -21,7 +22,7 @@
   --ink: 245 245 244;
   --muted: 168 162 158;
   --hairline: 41 37 36;
-  --accent: 140 170 235;
+  --accent: 150 180 222;
 }
 
 ::selection {
@@ -165,7 +166,7 @@ body {
   }
 
   .split-headline {
-    @apply text-[1.75rem] lg:text-[2.25rem] font-semibold tracking-[-0.02em] leading-[1.15] text-ink text-balance;
+    @apply text-[1.75rem] lg:text-[2.25rem] font-semibold tracking-[-0.02em] leading-[1.15] text-accent text-balance;
   }
 
   /* Starts right at column 6; prose inside caps its own measure with .body-text */
@@ -193,7 +194,7 @@ body {
 
   /* A group heading inside a split body, one step above the row titles it groups */
   .group-title {
-    @apply text-xl font-semibold tracking-[-0.01em] text-ink pb-4 mb-6 border-b border-ink;
+    @apply text-xl font-semibold tracking-[-0.01em] text-accent pb-4 mb-6 border-b border-accent;
   }
 
   .project-group + .project-group {
