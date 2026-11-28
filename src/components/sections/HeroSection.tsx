@@ -1,7 +1,4 @@
-'use client';
-
 import Image from "next/image";
-import TypingAnimation from "@/components/TypingAnimation";
 import { personalData } from "@/data/personal";
 
 /** Introduces Wahyu: name, status, and a short sequence of photographs. */
@@ -12,14 +9,8 @@ export default function HeroSection() {
         <div className="lg:col-span-8">
           <h1 className="text-display mb-6">{personalData.greeting}</h1>
 
-          <p className="text-xl sm:text-2xl text-muted leading-snug">
+          <p className="text-xl sm:text-2xl text-ink/80 leading-snug max-w-[34ch] text-balance">
             {personalData.tagline}
-            <span className="block mt-1 min-h-[1.375em]">
-              <TypingAnimation
-                words={personalData.roles}
-                className="text-accent font-medium"
-              />
-            </span>
           </p>
 
           <p className="mt-5 max-w-lg text-muted leading-relaxed">
@@ -28,10 +19,13 @@ export default function HeroSection() {
         </div>
 
         <div className="lg:col-span-4 lg:text-right space-y-1">
-          <p className="text-sm font-medium text-ink flex items-center gap-2 lg:justify-end">
+          <a
+            href="#contact"
+            className="min-h-11 text-sm font-medium text-ink inline-flex items-center gap-2 lg:justify-end hover:text-accent transition-colors"
+          >
             <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-accent" />
             {personalData.availability}
-          </p>
+          </a>
           <p className="text-meta">{personalData.location} (GMT+7)</p>
         </div>
       </div>
@@ -49,11 +43,11 @@ export default function HeroSection() {
                 height={photo.height}
                 sizes={isWide ? "(min-width: 768px) 40vw, 100vw" : "(min-width: 768px) 20vw, 33vw"}
                 priority
-                quality={82}
+                quality={75}
                 className={
                   isWide
-                    ? "col-span-3 order-last aspect-[4/3] md:col-span-2 md:order-none md:aspect-auto w-full h-full object-cover border border-hairline"
-                    : "aspect-[2/3] w-full h-full object-cover border border-hairline"
+                    ? "col-span-3 order-last aspect-[4/3] md:col-span-2 md:order-none md:aspect-auto w-full h-full object-cover"
+                    : "aspect-[2/3] w-full h-full object-cover"
                 }
               />
             );
@@ -61,9 +55,9 @@ export default function HeroSection() {
         </div>
         <a
           href="#gallery"
-          className="mt-3 inline-flex min-h-11 items-center font-mono text-xs text-muted hover:text-accent transition-colors"
+          className="mt-3 text-link"
         >
-          More photos &darr;
+          More photos <span aria-hidden="true" className="text-accent">&darr;</span>
         </a>
       </div>
     </section>

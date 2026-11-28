@@ -7,7 +7,8 @@ import { sectionIntros } from "@/data/sections";
 export default function AboutSection() {
   return (
     <SplitSection id="about" intro={sectionIntros.about}>
-      <p className="text-lg text-ink/80 leading-relaxed">{personalData.bio}</p>
+      <p className="text-lg body-text">{personalData.bio}</p>
+      <p className="mt-4 text-lg body-text">My interests include {personalData.interests}.</p>
 
       <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 border-t border-hairline pt-6">
         <div>

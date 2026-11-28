@@ -11,8 +11,7 @@ type SplitSectionProps = {
 
 /**
  * Renders the one layout every middle section shares: a sentence headline in the
- * left five columns, content in the right seven. Keeping a single split
- * gives the full-width page exactly two text edges.
+ * left five columns, content in the right seven.
  */
 export default function SplitSection({ id, intro, aside, children }: SplitSectionProps) {
   return (

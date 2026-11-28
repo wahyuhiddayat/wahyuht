@@ -3,7 +3,8 @@
 import { useState, useEffect } from 'react';
 
 export function useActiveSection() {
-  const [activeSection, setActiveSection] = useState('about');
+  // 'home' while the hero is in view, matching what the scroll handler reports there.
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,7 +14,13 @@ export function useActiveSection() {
       const viewportH = window.innerHeight || 0;
       const viewportFocusY = scrollY + viewportH * 0.35;
 
-      let bestId = 'about';
+      const firstSection = document.getElementById(sections[0]);
+      if (firstSection && viewportFocusY < firstSection.offsetTop) {
+        setActiveSection('home');
+        return;
+      }
+
+      let bestId = sections[0];
       let bestScore = Number.POSITIVE_INFINITY;
 
       for (const sectionId of sections) {

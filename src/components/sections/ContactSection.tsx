@@ -8,7 +8,7 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/wahyyuht/";
 export default function ContactSection() {
   return (
     <SplitSection id="contact" intro={sectionIntros.contact}>
-      <p className="text-lg text-ink/80 leading-relaxed">{personalData.contact.description}</p>
+      <p className="text-lg body-text">{personalData.contact.description}</p>
 
       <a
         href={`mailto:${personalData.email}`}
@@ -22,9 +22,9 @@ export default function ContactSection() {
           href={LINKEDIN_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center text-sm text-muted hover:text-accent transition-colors"
+          className="text-link"
         >
-          Or find me on LinkedIn &#8599;
+          Or find me on LinkedIn <span aria-hidden="true" className="text-accent">&#8599;</span>
         </a>
       </div>
     </SplitSection>

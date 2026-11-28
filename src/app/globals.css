@@ -2,21 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Neutrals are a warm stone ramp, not zinc: the page stays pure white, and the
+ * warmth comes from the ink and rules, the way print reads on white stock.
+ * The accent is a deep ink blue rather than a bright UI blue.
+ */
 :root {
   --paper: 255 255 255;
-  --ink: 24 24 27;
-  --muted: 113 113 122;
-  --hairline: 228 228 231;
-  --accent: 37 99 235;
+  --ink: 28 25 23;
+  --muted: 120 113 108;
+  --hairline: 231 229 228;
+  --accent: 30 64 175;
   --theme-transition: 0.2s ease-in-out;
 }
 
 .dark {
-  --paper: 10 10 10;
-  --ink: 244 244 245;
-  --muted: 161 161 170;
-  --hairline: 39 39 42;
-  --accent: 96 165 250;
+  --paper: 14 12 11;
+  --ink: 245 245 244;
+  --muted: 168 162 158;
+  --hairline: 41 37 36;
+  --accent: 140 170 235;
+}
+
+::selection {
+  background-color: rgb(var(--accent) / 0.16);
+  color: rgb(var(--ink));
 }
 
 body {
@@ -88,7 +98,7 @@ body {
 
   /* Section: one vertical rhythm and a single hairline between sections */
   .section {
-    @apply py-14 lg:py-24 border-b border-hairline scroll-mt-16;
+    @apply py-14 lg:py-20 border-b border-hairline scroll-mt-16;
   }
 
   /* The footer draws its own top rule, so the last section drops its bottom one */
@@ -97,24 +107,24 @@ body {
   }
 
   .fact-label {
-    @apply block font-mono text-xs uppercase tracking-wide text-muted mb-1;
+    @apply block text-sm text-muted mb-1;
   }
 
   .fact-value {
     @apply text-sm font-medium text-ink;
   }
 
-  /* Buttons: flat and square, ink for the primary action, hairline outline for the rest */
-  .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 px-5 text-sm font-medium border transition-colors outline-none focus-visible:underline;
+  /*
+   * Body prose: ink, slightly softened. Muted is reserved for dates, tags, and labels.
+   * 56ch, because IBM Plex's '0' is wider than its average glyph: this lands near 72 characters.
+   */
+  .body-text {
+    @apply text-ink/80 leading-relaxed max-w-[56ch];
   }
 
-  .btn-primary {
-    @apply btn bg-ink text-paper border-ink hover:bg-accent hover:border-accent;
-  }
-
-  .btn-secondary {
-    @apply btn text-ink border-hairline hover:border-ink;
+  /* The one link style for in-content links: ink text, hairline underline, accent on hover */
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-1 text-sm font-medium text-ink underline decoration-hairline decoration-1 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors;
   }
 
   .nav-link {
@@ -137,38 +147,30 @@ body {
     @apply scale-x-100;
   }
 
-  /* Reading: real quantified before -> after measurement */
+  /* Reading: a real recorded measurement, set in mono as data */
   .reading {
-    @apply font-mono text-ink text-[0.9375rem] font-medium;
-  }
-
-  .reading-arrow {
-    @apply text-accent mx-1.5;
+    @apply font-mono text-ink text-sm font-medium;
   }
 
   /*
    * Split section: intro in columns 1-5, content in 6-12, in every middle section.
-   * The intro sticks on wide screens so a long right column never leaves the
-   * left one empty.
+   * The intro sticks on wide screens so the headline stays beside a long right column.
    */
   .split {
     @apply grid gap-8 lg:grid-cols-12 lg:gap-8;
   }
 
   .split-intro {
-    @apply lg:col-span-5 lg:pr-8 lg:sticky lg:top-24 lg:self-start;
+    @apply lg:col-span-5 lg:pr-12 lg:sticky lg:top-24 lg:self-start;
   }
 
   .split-headline {
     @apply text-[1.75rem] lg:text-[2.25rem] font-semibold tracking-[-0.02em] leading-[1.15] text-ink text-balance;
   }
 
-  /*
-   * Capped so 16px body lines stay within 65-75 characters, and pushed to the right
-   * edge so wide screens open space between intro and body instead of after the body.
-   */
+  /* Starts right at column 6; prose inside caps its own measure with .body-text */
   .split-body {
-    @apply min-w-0 w-full max-w-[36rem] lg:col-span-7 lg:justify-self-end;
+    @apply min-w-0 lg:col-span-7;
   }
 
   /* Row: one item in a split body, separated from the next by a hairline */
@@ -184,9 +186,22 @@ body {
     @apply flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6;
   }
 
-  /* Tags as one quiet comma-separated mono line instead of a cluster of chips */
+  /* Tags as one quiet comma-separated line instead of a cluster of chips */
   .tag-line {
-    @apply mt-3 font-mono text-xs text-muted;
+    @apply mt-3 text-sm text-muted;
+  }
+
+  /* A group heading inside a split body, one step above the row titles it groups */
+  .group-title {
+    @apply text-xl font-semibold tracking-[-0.01em] text-ink pb-4 mb-6 border-b border-ink;
+  }
+
+  .project-group + .project-group {
+    @apply mt-16;
+  }
+
+  .group-title + .row {
+    @apply border-t-0 pt-0;
   }
 
   /* Gallery strip: scrolled by the visitor, snapping to each photo's leading edge */

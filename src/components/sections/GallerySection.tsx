@@ -19,8 +19,8 @@ export default function GallerySection() {
               width={photo.width}
               height={photo.height}
               sizes="(min-width: 1024px) 480px, 280px"
-              quality={82}
-              className="block h-56 sm:h-72 lg:h-80 w-auto border border-hairline"
+              quality={75}
+              className="block h-56 sm:h-72 lg:h-80 w-auto"
             />
           </li>
         ))}
