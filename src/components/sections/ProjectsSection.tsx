@@ -4,8 +4,8 @@ import { sectionIntros } from "@/data/sections";
 
 // Analytics first: it leads Wahyu's current direction toward business-facing data work.
 const PROJECT_GROUPS: { category: ProjectCategory; title: string }[] = [
-  { category: "analytics", title: "Data and business analytics" },
-  { category: "ai", title: "AI and machine learning" },
+  { category: "analytics", title: "Data and Business Analytics" },
+  { category: "ai", title: "AI and Machine Learning" },
   { category: "software", title: "Software" },
 ];
 
