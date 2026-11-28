@@ -30,11 +30,9 @@ function ExperienceItem({ company, logo, url, roles }: Experience) {
   const earlierRoles = roles.filter((role) => !role.details);
 
   return (
-    <article className="row group/org">
+    <article className="row">
       <div className="flex items-center gap-3">
-        <div className="grayscale opacity-80 transition group-hover/org:grayscale-0 group-hover/org:opacity-100">
-          <OrganizationLogo src={logo} alt={`${company} logo`} />
-        </div>
+        <OrganizationLogo src={logo} alt={`${company} logo`} />
         <h3 className="text-title text-balance">
           {url ? (
             <a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
