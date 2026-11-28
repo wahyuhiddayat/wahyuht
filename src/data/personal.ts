@@ -121,7 +121,6 @@ export const personalData = {
   ],
   email: "wahyuuhidaayat@gmail.com",
   contact: {
-    greeting: "Let's Connect",
     description: "Open to exciting projects, collaborations, or a quick hello."
   }
 };

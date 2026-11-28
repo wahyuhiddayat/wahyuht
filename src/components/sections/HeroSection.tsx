@@ -7,7 +7,7 @@ import { personalData } from "@/data/personal";
 /** Introduces Wahyu: name, status, and a short sequence of photographs. */
 export default function HeroSection() {
   return (
-    <section id="home" className="border-b border-hairline scroll-mt-16 pt-10 pb-16 lg:pt-16 lg:pb-24">
+    <section id="home" className="border-b border-hairline scroll-mt-16 pt-10 pb-12 lg:pt-16 lg:pb-16">
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-8">
           <h1 className="text-display mb-6">{personalData.greeting}</h1>
@@ -32,7 +32,7 @@ export default function HeroSection() {
             <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-accent" />
             {personalData.availability}
           </p>
-          <p className="text-meta">{personalData.location} · GMT+7</p>
+          <p className="text-meta">{personalData.location} (GMT+7)</p>
         </div>
       </div>
 

@@ -1,22 +1,19 @@
-import SkillCategory from "@/components/SkillCategory";
-import SectionHeading from "@/components/SectionHeading";
+import SplitSection from "@/components/SplitSection";
 import { skillsData } from "@/data/skills";
+import { sectionIntros } from "@/data/sections";
 
+/** Lists each skill category as a row: the category name, then its tools as plain text. */
 export default function SkillsSection() {
   return (
-    <section id="skills" className="section">
-      <div>
-        <SectionHeading title="Capabilities" />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
-          {skillsData.map((skill) => (
-            <SkillCategory
-              key={skill.title}
-              title={skill.title}
-              skills={skill.skills}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
+    <SplitSection id="skills" intro={sectionIntros.skills}>
+      <dl>
+        {skillsData.map((category) => (
+          <div key={category.title} className="row grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6">
+            <dt className="fact-label mb-0 sm:pt-0.5">{category.title}</dt>
+            <dd className="text-ink leading-relaxed [text-wrap:pretty]">{category.skills.split(",").map((skill) => skill.trim()).join(", ")}</dd>
+          </div>
+        ))}
+      </dl>
+    </SplitSection>
   );
 }

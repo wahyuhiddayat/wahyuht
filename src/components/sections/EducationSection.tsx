@@ -1,30 +1,29 @@
-import SectionHeading from "@/components/SectionHeading";
+import SplitSection from "@/components/SplitSection";
 import OrganizationLogo from "@/components/OrganizationLogo";
 import { educationData, type Education } from "@/data/education";
+import { sectionIntros } from "@/data/sections";
 
-/** Shows one degree in the same organization-then-detail layout as experience. */
+/** Shows one degree as a row: institution with logo, then the degree and period. */
 function EducationItem({ degree, institution, period, logo, url }: Education) {
   return (
-    <article className="entry">
-      <div className="entry-org">
+    <article className="row">
+      <div className="flex items-center gap-3">
         <OrganizationLogo src={logo} alt={`${institution} logo`} />
-        <div className="entry-org-name">
-          {url ? (
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-ink hover:text-accent transition-colors"
-            >
-              {institution}
-            </a>
-          ) : (
-            <p className="font-semibold text-ink">{institution}</p>
-          )}
-        </div>
+        {url ? (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium text-muted hover:text-accent transition-colors"
+          >
+            {institution}
+          </a>
+        ) : (
+          <p className="text-sm font-medium text-muted">{institution}</p>
+        )}
       </div>
 
-      <div className="entry-body entry-title-row">
+      <div className="row-head mt-4">
         <h3 className="text-title">{degree}</h3>
         <span className="text-meta whitespace-nowrap">{period}</span>
       </div>
@@ -35,13 +34,10 @@ function EducationItem({ degree, institution, period, logo, url }: Education) {
 /** Renders Wahyu's education history. */
 export default function EducationSection() {
   return (
-    <section id="education" className="section">
-      <SectionHeading title="Education" />
-      <div>
-        {educationData.map((education) => (
-          <EducationItem key={`${education.institution}-${education.degree}`} {...education} />
-        ))}
-      </div>
-    </section>
+    <SplitSection id="education" intro={sectionIntros.education}>
+      {educationData.map((education) => (
+        <EducationItem key={`${education.institution}-${education.degree}`} {...education} />
+      ))}
+    </SplitSection>
   );
 }

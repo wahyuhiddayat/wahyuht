@@ -62,6 +62,7 @@ body {
 
   p {
     @apply leading-relaxed;
+    text-wrap: pretty;
   }
 
   /*
@@ -87,12 +88,12 @@ body {
 
   /* Section: one vertical rhythm and a single hairline between sections */
   .section {
-    @apply py-12 lg:py-16 border-b border-hairline scroll-mt-16;
+    @apply py-14 lg:py-24 border-b border-hairline scroll-mt-16;
   }
 
-  /* Section header: the title on the left, an optional aside on the same baseline at the right, wrapping below it on narrow screens */
-  .section-header {
-    @apply flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mb-10 lg:mb-14;
+  /* The footer draws its own top rule, so the last section drops its bottom one */
+  .section:last-child {
+    @apply border-b-0;
   }
 
   .fact-label {
@@ -145,98 +146,57 @@ body {
     @apply text-accent mx-1.5;
   }
 
-  /* Tag chip: the one rounded shape in the system */
-  .chip {
-    @apply inline-block px-2.5 py-1 rounded-full border border-hairline text-muted text-xs;
+  /*
+   * Split section: intro in columns 1-5, content in 6-12, in every middle section.
+   * The intro sticks on wide screens so a long right column never leaves the
+   * left one empty.
+   */
+  .split {
+    @apply grid gap-8 lg:grid-cols-12 lg:gap-8;
   }
 
-  /* Entry: an organization on the left, what happened there on the right, divided by hairlines */
-  .entry {
-    @apply grid gap-5 lg:grid-cols-12 lg:gap-8 py-8 border-t border-hairline;
+  .split-intro {
+    @apply lg:col-span-5 lg:pr-8 lg:sticky lg:top-24 lg:self-start;
   }
 
-  .entry:first-child {
+  .split-headline {
+    @apply text-[1.75rem] lg:text-[2.25rem] font-semibold tracking-[-0.02em] leading-[1.15] text-ink text-balance;
+  }
+
+  /*
+   * Capped so 16px body lines stay within 65-75 characters, and pushed to the right
+   * edge so wide screens open space between intro and body instead of after the body.
+   */
+  .split-body {
+    @apply min-w-0 w-full max-w-[36rem] lg:col-span-7 lg:justify-self-end;
+  }
+
+  /* Row: one item in a split body, separated from the next by a hairline */
+  .row {
+    @apply py-6 border-t border-hairline;
+  }
+
+  .row:first-child {
     @apply border-t-0 pt-0;
   }
 
-  /*
-   * The first line of the org name, the role title, and the period are each padded
-   * so their centers sit 20px down, the middle of the 40px logo. Aligning first
-   * lines, not whole blocks, keeps them level when a name or title wraps.
-   */
-  .entry-org {
-    @apply flex items-start gap-3 lg:col-span-4;
+  .row-head {
+    @apply flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6;
   }
 
-  .entry-org-name {
-    @apply min-w-0 pt-2 leading-6;
+  /* Tags as one quiet comma-separated mono line instead of a cluster of chips */
+  .tag-line {
+    @apply mt-3 font-mono text-xs text-muted;
   }
 
-  .entry-title-row {
-    @apply flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6;
+  /* Gallery strip: scrolled by the visitor, snapping to each photo's leading edge */
+  .gallery-strip {
+    @apply flex gap-3 lg:gap-4 overflow-x-auto snap-x snap-mandatory pb-4;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--hairline)) transparent;
   }
 
-  .entry-title {
-    @apply sm:pt-1.5;
-  }
-
-  .entry-period {
-    @apply sm:pt-3;
-  }
-
-  /* Indented past a transparent rule so bodies line up whether or not a timeline is drawn */
-  .entry-body {
-    @apply min-w-0 lg:col-span-8 ml-[5px] pl-6 border-l border-transparent;
-  }
-
-  /*
-   * Stacked entry: the organization sits above its roles instead of in a side column,
-   * so long role text leaves no empty column beside it. Bodies are indented to start
-   * under the organization name (40px logo + 12px gap + 8px of the logo column).
-   */
-  .entry-stacked {
-    @apply block;
-  }
-
-  .entry-stacked .entry-body {
-    @apply mt-4 sm:ml-[35px];
-  }
-
-  /*
-   * Marquee: the photo set is rendered twice in one track, so sliding the track
-   * by exactly half its width loops seamlessly. Items carry their own right
-   * padding instead of a flex gap so both halves are the same width.
-   */
-  .marquee {
-    @apply overflow-hidden;
-  }
-
-  .marquee-track {
-    @apply flex w-max;
-    animation: marquee 80s linear infinite;
-  }
-
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
-  .marquee-item {
-    @apply shrink-0 pr-3 lg:pr-4;
-  }
-
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marquee {
-      @apply overflow-x-auto;
-    }
-
-    .marquee-track {
-      animation: none;
-    }
+  .gallery-item {
+    @apply shrink-0 snap-start;
   }
 }
