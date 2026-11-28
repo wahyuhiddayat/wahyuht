@@ -16,62 +16,59 @@ export interface ProjectDetail {
 export const projectsData: ProjectDetail[] = [
   {
     title: "Vectorless vs. Vector Retrieval for Legal Documents",
-    description: "Undergraduate thesis comparing vectorless LLM reasoning against dense vector retrieval on Qdrant for locating provisions across 308 Indonesian regulations, tested with paired randomization tests over 10,000 permutations and Holm-Bonferroni correction.",
+    description: "My undergraduate thesis compared LLM-based retrieval that navigates document structure with vector search across 308 Indonesian regulations. The LLM approach scored higher, but used about 150 times the tokens and 16 times the latency per query.",
     date: "2026",
-    skills: ["Python", "Qdrant", "Hugging Face", "BM25", "LLM Evaluation"],
-    metric: "MAP@10: 0.88 (vector) vs. 0.95 (vectorless)"
+    skills: ["Python", "LLMs", "Qdrant", "BM25", "Evaluation"],
+    metric: "MAP@10: 0.875 (vector) vs. 0.949 (LLM-based)"
   },
   {
-    title: "Sokratech Fraud Risk Automation",
-    description: "Built a fraud risk platform with a 7-person team for Sokratech, migrating its dashboard from Django to Next.js and Bun and adding FastAPI-based Weight of Evidence scoring.",
+    title: "Multimodal Image Search Engine",
+    description: "A group project that searches 31,783 Flickr30k photos with text. I built the hybrid retrieval that combines BM25 keyword and CLIP semantic results, plus Gemini query expansion and Rocchio feedback.",
+    date: "2026",
+    skills: ["Python", "FastAPI", "CLIP", "BM25", "Gemini"]
+  },
+  {
+    title: "CV-to-Job Matching Platform",
+    description: "A group project that scores CVs on AWS. I built the Gemini 2.5 Flash service that compares a CV with a job description and returns a fit score, missing skills, and a suggested project.",
+    date: "2025",
+    skills: ["Python", "FastAPI", "Gemini", "AWS"]
+  },
+  {
+    title: "Diffusion-Based Image Inpainting",
+    description: "I trained a diffusion model (DDPM) from scratch on 3,440 emoji images and used RePaint sampling to fill in masked regions.",
+    date: "2025",
+    skills: ["PyTorch", "Diffusers", "DDPM", "Computer Vision"],
+    metric: "0.701 SSIM, 0.319 LPIPS"
+  },
+  {
+    title: "Political Sentiment Analysis on YouTube",
+    description: "I built a YouTube Data API pipeline that collected 115K comments from 1,257 political videos. I then classified their sentiment with an Indonesian lexicon extended for slang and negation.",
+    date: "2025",
+    skills: ["Python", "NLP", "YouTube Data API", "Pandas"]
+  },
+  {
+    title: "Sokratech Fraud Risk Analytics",
+    description: "For Sokratech's fraud-risk dashboard, I built the risk-score charts and guided onboarding tour in Next.js with test-driven development. I also built the risk-score distribution API, with security tests based on OWASP Top 10.",
     date: "2025",
     imageUrl: "/images/projects/sokratech.png",
-    skills: ["Next.js", "Bun", "FastAPI", "Supabase", "Docker", "Prometheus", "Grafana", "Weight of Evidence (WoE)"],
+    skills: ["Next.js", "TypeScript", "Jest", "PostgreSQL"],
     links: {
       website: "https://monitoring-fe-next-1277451848.us-central1.run.app/"
     }
   },
   {
-    title: "Multimodal Image Search Engine",
-    description: "Combined BM25 lexical and CLIP semantic retrieval with reciprocal rank fusion over 31,783 captioned images, adding Rocchio pseudo-relevance feedback and Gemini query expansion, then replaced brute-force FAISS search with an HNSW approximate index for faster retrieval.",
-    date: "2026",
-    skills: ["Python", "FastAPI", "FAISS", "CLIP", "Gemini"],
-    metric: "31,783 images indexed"
-  },
-  {
-    title: "CV-to-Job Matching Platform",
-    description: "Built the AI matching service for a 5-person team on a Dockerized FastAPI backend on AWS EC2 with private S3 storage and Lambda PDF extraction, applying prompt engineering to Gemini 2.5 Flash for structured match scores, summaries, and skill gaps.",
-    date: "2025",
-    skills: ["Python", "FastAPI", "Gemini", "AWS", "Docker"]
-  },
-  {
-    title: "Diffusion-Based Image Inpainting",
-    description: "Adapted RePaint diffusion inpainting to emoji restoration, training a denoising diffusion probabilistic model from scratch on 3,440 triplets over 100 epochs at 256x256 resolution, evaluated with PSNR, SSIM, and LPIPS against ground truth.",
-    date: "2025",
-    skills: ["PyTorch", "Diffusers", "DDPM", "Computer Vision"],
-    metric: "12.65s per image at 100 diffusion steps"
-  },
-  {
-    title: "Political Sentiment Analysis on YouTube",
-    description: "Collected 115,187 comments from 1,257 videos via the YouTube Data API, normalized Indonesian slang and political terms, then extended the InSet sentiment lexicon with contextual negation handling to correct its negative bias.",
-    date: "2025",
-    skills: ["Python", "NLP", "YouTube Data API", "Pandas"],
-    metric: "115,187 comments classified"
-  },
-  {
     title: "Biomedical Organ Classification from CT Scans",
-    description: "Trained a ResNet-34 from scratch to classify 11 organ types across 61,486 CT scans with class-weighted loss, affine augmentation, and Optuna hyperparameter search, then isolated the effect of residual connections through an ablation study.",
+    description: "I trained ResNet-34 from scratch on 49,174 CT images to classify 11 organs.",
     date: "2025",
     skills: ["PyTorch", "ResNet-34", "Optuna", "Deep Learning"],
-    metric: "0.974 validation F1"
+    metric: "Macro F1: 0.9608 (CNN baseline) vs. 0.9744 (ResNet-34)"
   },
   {
-    title: "Anomaly Detection in Customer Purchasing Patterns",
-    description: "Mined association rules across 541,909 retail transactions and helped package a 7-person team's segmentation, rule-mining, and anomaly-detection pipeline into Streamlit.",
+    title: "Retail Market Basket Analysis",
+    description: "I mined product combinations from 19,946 transactions with FP-Growth to find bundle and cross-sell candidates for each of five customer segments. I also built a Streamlit dashboard that shows the team's segments, product combinations, and anomalies in one place.",
     date: "2025",
     imageUrl: "/images/projects/anomaly-detection.png",
-    skills: ["Python", "Streamlit", "Scikit-learn", "Pandas", "K-Means Clustering", "FP-Growth", "Isolation Forest", "CRISP-DM"],
-    metric: "541,909 transactions analyzed",
+    skills: ["Python", "FP-Growth", "Streamlit", "Pandas"],
     links: {
       website: "https://outlier-data.streamlit.app/",
       github: "https://github.com/wahyuhiddayat/anomaly-detection-in-customer-purchasing-pattern"

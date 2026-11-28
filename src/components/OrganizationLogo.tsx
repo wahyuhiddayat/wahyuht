@@ -5,8 +5,12 @@ type OrganizationLogoProps = {
   alt: string;
 };
 
+/** Shows an organization's logo, or keeps its column empty when no logo file is set. */
 export default function OrganizationLogo({ src, alt }: OrganizationLogoProps) {
-  const needsWhiteBacking = src === "/images/logos/badr-interactive.png";
+  if (!src) return <div className="w-12 h-10 shrink-0" aria-hidden="true" />;
+
+  // Wide wordmarks on a white background get a white tile so they read in dark mode.
+  const needsWhiteBacking = src === "/images/logos/badr-interactive.png" || src === "/images/logos/goto.jpeg";
 
   return (
     <div className="w-12 h-10 shrink-0 flex items-center">

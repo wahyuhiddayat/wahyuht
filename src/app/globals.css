@@ -87,7 +87,7 @@ body {
 
   /* Section: one vertical rhythm and a single hairline between sections */
   .section {
-    @apply py-16 lg:py-24 border-b border-hairline scroll-mt-16;
+    @apply py-12 lg:py-16 border-b border-hairline scroll-mt-16;
   }
 
   /* Section header: the title on the left, an optional aside on the same baseline at the right, wrapping below it on narrow screens */
@@ -159,22 +159,47 @@ body {
     @apply border-t-0 pt-0;
   }
 
-  /* Org names and role titles both center on the 40px logo row so their first lines align */
+  /*
+   * The first line of the org name, the role title, and the period are each padded
+   * so their centers sit 20px down, the middle of the 40px logo. Aligning first
+   * lines, not whole blocks, keeps them level when a name or title wraps.
+   */
   .entry-org {
     @apply flex items-start gap-3 lg:col-span-4;
   }
 
   .entry-org-name {
-    @apply min-w-0 min-h-10 flex flex-col justify-center;
+    @apply min-w-0 pt-2 leading-6;
   }
 
   .entry-title-row {
-    @apply flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:min-h-10;
+    @apply flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6;
+  }
+
+  .entry-title {
+    @apply sm:pt-1.5;
+  }
+
+  .entry-period {
+    @apply sm:pt-3;
   }
 
   /* Indented past a transparent rule so bodies line up whether or not a timeline is drawn */
   .entry-body {
     @apply min-w-0 lg:col-span-8 ml-[5px] pl-6 border-l border-transparent;
+  }
+
+  /*
+   * Stacked entry: the organization sits above its roles instead of in a side column,
+   * so long role text leaves no empty column beside it. Bodies are indented to start
+   * under the organization name (40px logo + 12px gap + 8px of the logo column).
+   */
+  .entry-stacked {
+    @apply block;
+  }
+
+  .entry-stacked .entry-body {
+    @apply mt-4 sm:ml-[35px];
   }
 
   /*
