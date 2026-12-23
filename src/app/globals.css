@@ -24,6 +24,19 @@
   --accent: 150 180 222;
 }
 
+/* Everything is sized in rem, so large monitors scale the whole layout instead of leaving it small in the middle */
+@media (min-width: 1920px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 2400px) {
+  html {
+    font-size: 125%;
+  }
+}
+
 ::selection {
   background-color: rgb(var(--accent) / 0.16);
 }
@@ -70,7 +83,7 @@ body {
   }
 
   h3 {
-    @apply text-lg font-semibold leading-snug text-ink text-balance;
+    @apply text-lg font-semibold leading-snug text-ink text-balance md:text-base lg:text-lg;
   }
 
   p,

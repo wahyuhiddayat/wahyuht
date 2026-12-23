@@ -109,10 +109,10 @@ export default function RootLayout({
           <main className="page">{children}</main>
           <footer className="border-t border-hairline">
             <div className="page flex flex-col gap-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              <ul className="flex flex-wrap gap-x-6">
                 {personalData.socials.map(({ label, url }) => (
                   <li key={label}>
-                    <a href={url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
+                    <a href={url} target="_blank" rel="noopener noreferrer" className="inline-block py-2 transition-colors hover:text-ink">
                       {label}
                     </a>
                   </li>
@@ -120,7 +120,7 @@ export default function RootLayout({
               </ul>
               <div className="flex items-center gap-6">
                 <p>&copy; {new Date().getFullYear()} Wahyu Hidayat</p>
-                <a href="#home" className="transition-colors hover:text-ink">
+                <a href="#home" className="py-2 transition-colors hover:text-ink">
                   Back to top
                 </a>
               </div>

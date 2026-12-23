@@ -7,14 +7,14 @@ function ProjectLinks({ links }: Pick<ProjectDetail, "links">) {
   if (!links) return null;
 
   return (
-    <p className="mt-3 flex gap-5 text-sm">
+    <p className="mt-1 flex gap-5 text-sm">
       {links.website && (
-        <a href={links.website} target="_blank" rel="noopener noreferrer" className="text-link">
+        <a href={links.website} target="_blank" rel="noopener noreferrer" className="text-link py-2">
           Live demo
         </a>
       )}
       {links.github && (
-        <a href={links.github} target="_blank" rel="noopener noreferrer" className="text-link">
+        <a href={links.github} target="_blank" rel="noopener noreferrer" className="text-link py-2">
           Source code
         </a>
       )}
@@ -22,7 +22,7 @@ function ProjectLinks({ links }: Pick<ProjectDetail, "links">) {
   );
 }
 
-/** Leads with the thesis across the full width, then every other project in a three-column grid. */
+/** Leads with the thesis across the full width, then every other project: a grid on wide screens, rows on tablets. */
 export default function ProjectsSection() {
   const thesis = projectsData.find((project) => project.title === THESIS_TITLE);
   const otherProjects = projectsData
@@ -54,17 +54,19 @@ export default function ProjectsSection() {
           </dl>
         </article>
       )}
-      <div className="columns gap-y-10">
+      <div className="grid gap-x-8 gap-y-8 lg:grid-cols-3 lg:gap-y-10">
         {otherProjects.map(({ title, description, date, metric, skills, links }) => (
-          <article key={title} className="border-t border-hairline pt-6">
-            <div className="flex justify-between gap-4">
+          <article key={title} className="columns content-start gap-y-2 border-t border-hairline pt-6 lg:grid-cols-1">
+            <div className="flex justify-between gap-4 md:flex-col md:justify-start md:gap-0 lg:flex-row lg:justify-between lg:gap-4">
               <h3>{title}</h3>
               <span className="text-meta">{date}</span>
             </div>
-            <p className="mt-2 text-ink/80">{description}</p>
-            {metric && <p className="mt-3 text-sm font-medium tabular-nums text-ink">{metric}</p>}
-            <p className="mt-3 text-sm text-muted">{skills.join(", ")}</p>
-            <ProjectLinks links={links} />
+            <div className="md:col-span-2 lg:col-span-1">
+              <p className="max-w-[36rem] text-ink/80">{description}</p>
+              {metric && <p className="mt-3 text-sm font-medium tabular-nums text-ink">{metric}</p>}
+              <p className="mt-3 text-sm text-muted">{skills.join(", ")}</p>
+              <ProjectLinks links={links} />
+            </div>
           </article>
         ))}
       </div>

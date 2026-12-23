@@ -45,9 +45,14 @@ export default function ExperienceSection() {
           <ExperienceItem key={experience.company} {...experience} />
         ))}
       </ol>
-      <div className="columns mt-8 gap-y-8">
+      <div className="columns mt-8 gap-y-8 sm:grid-cols-3">
         {[telkom, campus, faculty].map((photo) => (
-          <Photo key={photo.src} photo={photo} ratio="aspect-[3/2]" sizes="(min-width: 1280px) 384px, (min-width: 768px) 31vw, 100vw" />
+          <Photo
+            key={photo.src}
+            photo={photo}
+            ratio="aspect-[3/2]"
+            sizes="(min-width: 2400px) 480px, (min-width: 1920px) 432px, (min-width: 1280px) 384px, (min-width: 640px) 31vw, 100vw"
+          />
         ))}
       </div>
     </section>

@@ -31,7 +31,10 @@ export default function ContactSection() {
         </div>
       </div>
       <div className="lg:col-span-2">
-        <Photo photo={personalData.photos.graduation} sizes="(min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw" />
+        <Photo
+          photo={personalData.photos.graduation}
+          sizes="(min-width: 2400px) 1000px, (min-width: 1920px) 900px, (min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw"
+        />
       </div>
     </section>
   );
