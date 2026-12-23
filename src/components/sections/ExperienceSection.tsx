@@ -1,77 +1,55 @@
-import SplitSection from "@/components/SplitSection";
 import OrganizationLogo from "@/components/OrganizationLogo";
-import { experienceData, type Experience, type Role } from "@/data/experience";
-import { sectionIntros } from "@/data/sections";
+import Photo from "@/components/Photo";
+import { experienceData, type Experience } from "@/data/experience";
+import { personalData } from "@/data/personal";
 
-/** Shows one described role: title and period, its working arrangement, the paragraph, and its skills. */
-function RoleEntry({ role }: { role: Role }) {
-  const { position, employmentType, period, details } = role;
+/** Shows one organization as a row: logo, name and role, one sentence on the work, and the period. */
+function ExperienceItem({ company, logo, url, roles }: Experience) {
+  const [currentRole] = roles;
+  const { position, period, details } = currentRole;
 
   return (
-    <li>
-      <div className="row-head">
-        <h4 className="font-medium text-ink text-balance">{position}</h4>
-        <span className="text-meta whitespace-nowrap">{period}</span>
+    <li className="row">
+      <div className="flex gap-3">
+        <OrganizationLogo src={logo} alt={`${company} logo`} />
+        <div>
+          <h3>
+            {url ? (
+              <a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+                {company}
+              </a>
+            ) : (
+              company
+            )}
+          </h3>
+          <p className="text-sm text-muted">{position}</p>
+        </div>
       </div>
-      {employmentType && <p className="mt-0.5 text-sm text-muted">{employmentType}</p>}
-      {details?.description && <p className="mt-2 body-text">{details.description}</p>}
-      {details?.skills?.length ? <p className="tag-line">{details.skills.join(", ")}</p> : null}
+      <div className="flex flex-col gap-2 pl-[3.75rem] md:col-span-2 md:pl-0 lg:flex-row lg:justify-between lg:gap-8">
+        {details && <p className="max-w-[36rem] text-ink/80">{details.summary}</p>}
+        <span className="text-meta">{period}</span>
+      </div>
     </li>
   );
 }
 
-/**
- * Shows one organization as a row: its name as the heading, then each described
- * role. Roles without a description fold into one closing line, since a bare
- * title on its own row adds length without information.
- */
-function ExperienceItem({ company, logo, url, roles }: Experience) {
-  const describedRoles = roles.filter((role) => role.details);
-  const earlierRoles = roles.filter((role) => !role.details);
+/** Lists Wahyu's experience, then closes with one row of three equal photos. */
+export default function ExperienceSection() {
+  const { telkom, campus, faculty } = personalData.photos;
 
   return (
-    <article className="row">
-      <div className="flex items-center gap-3">
-        <OrganizationLogo src={logo} alt={`${company} logo`} />
-        <h3 className="text-title text-balance">
-          {url ? (
-            <a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
-              {company}
-            </a>
-          ) : (
-            company
-          )}
-        </h3>
-      </div>
-
-      <ol className="mt-4 space-y-6">
-        {describedRoles.map((role) => (
-          <RoleEntry key={role.position} role={role} />
+    <section id="experience" className="section">
+      <h2>Experience</h2>
+      <ol className="mt-10">
+        {experienceData.map((experience) => (
+          <ExperienceItem key={experience.company} {...experience} />
         ))}
       </ol>
-
-      {earlierRoles.length > 0 && (
-        <p className="mt-4 text-sm text-muted">
-          Earlier:{" "}
-          {earlierRoles.map((role, index) => (
-            <span key={role.position}>
-              {index > 0 && ", "}
-              {role.position} <span className="font-mono text-xs">({role.period})</span>
-            </span>
-          ))}
-        </p>
-      )}
-    </article>
-  );
-}
-
-/** Renders Wahyu's professional and organizational experience. */
-export default function ExperienceSection() {
-  return (
-    <SplitSection id="experience" intro={sectionIntros.experience}>
-      {experienceData.map((experience) => (
-        <ExperienceItem key={experience.company} {...experience} />
-      ))}
-    </SplitSection>
+      <div className="columns mt-8 gap-y-8">
+        {[telkom, campus, faculty].map((photo) => (
+          <Photo key={photo.src} photo={photo} ratio="aspect-[3/2]" sizes="(min-width: 1280px) 384px, (min-width: 768px) 31vw, 100vw" />
+        ))}
+      </div>
+    </section>
   );
 }

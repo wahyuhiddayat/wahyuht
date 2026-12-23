@@ -1,43 +1,33 @@
-import SplitSection from "@/components/SplitSection";
 import OrganizationLogo from "@/components/OrganizationLogo";
-import { educationData, type Education } from "@/data/education";
-import { sectionIntros } from "@/data/sections";
+import { educationData } from "@/data/education";
 
-/** Shows one degree as a row: institution with logo, then the degree and period. */
-function EducationItem({ degree, institution, period, logo, url }: Education) {
-  return (
-    <article className="row">
-      <div className="flex items-center gap-3">
-        <OrganizationLogo src={logo} alt={`${institution} logo`} />
-        {url ? (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm font-medium text-muted hover:text-accent transition-colors"
-          >
-            {institution}
-          </a>
-        ) : (
-          <p className="text-sm font-medium text-muted">{institution}</p>
-        )}
-      </div>
-
-      <div className="row-head mt-4">
-        <h3 className="text-title">{degree}</h3>
-        <span className="text-meta whitespace-nowrap">{period}</span>
-      </div>
-    </article>
-  );
-}
-
-/** Renders Wahyu's education history. */
+/** Lists Wahyu's degrees beside the section heading, since the list is short. */
 export default function EducationSection() {
   return (
-    <SplitSection id="education" intro={sectionIntros.education}>
-      {educationData.map((education) => (
-        <EducationItem key={`${education.institution}-${education.degree}`} {...education} />
-      ))}
-    </SplitSection>
+    <section id="education" className="section columns gap-y-8">
+      <h2>Education</h2>
+      <ul className="grid gap-6 md:col-span-2">
+        {educationData.map(({ degree, institution, period, logo, url }) => (
+          <li key={`${institution}-${degree}`} className="flex gap-3">
+            <OrganizationLogo src={logo} alt={`${institution} logo`} />
+            <div className="flex flex-1 flex-col sm:flex-row sm:justify-between sm:gap-8">
+              <div>
+                <h3>
+                  {url ? (
+                    <a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+                      {institution}
+                    </a>
+                  ) : (
+                    institution
+                  )}
+                </h3>
+                <p className="text-ink/80">{degree}</p>
+              </div>
+              <span className="text-meta">{period}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

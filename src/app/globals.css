@@ -5,8 +5,7 @@
 /*
  * Neutrals are a warm stone ramp, not zinc: the page stays pure white, and the
  * warmth comes from the ink and rules, the way print reads on white stock.
- * The accent is navy: it colours section headlines and group titles, so the page
- * carries one clear hue without leaving white.
+ * The accent is navy and marks links only.
  */
 :root {
   --paper: 255 255 255;
@@ -27,7 +26,6 @@
 
 ::selection {
   background-color: rgb(var(--accent) / 0.16);
-  color: rgb(var(--ink));
 }
 
 body {
@@ -58,161 +56,60 @@ body {
 }
 
 @layer components {
+  /* The page container, shared by the navigation, sections, and footer */
+  .page {
+    @apply mx-auto w-full max-w-[80rem] px-6 lg:px-8;
+  }
+
   h1 {
-    @apply text-3xl lg:text-4xl tracking-tight;
-    font-weight: 600;
+    @apply text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl;
   }
 
   h2 {
-    @apply text-xl lg:text-2xl font-semibold;
+    @apply text-3xl font-semibold leading-tight tracking-[-0.02em] text-ink lg:text-4xl;
   }
 
   h3 {
-    @apply text-base lg:text-lg font-semibold;
+    @apply text-lg font-semibold leading-snug text-ink text-balance;
   }
 
-  p {
+  p,
+  dd {
     @apply leading-relaxed;
     text-wrap: pretty;
   }
 
-  /*
-   * Type scale, five steps: display (hero name only), headline (one per section),
-   * title (roles, projects, organizations), body, and meta (mono dates and labels).
-   * Nothing inside a section is set larger than its headline.
-   */
-  .text-display {
-    @apply text-4xl sm:text-6xl lg:text-[4rem] font-semibold tracking-[-0.035em] leading-[1.05] text-ink;
+  /* Every section opens with the same rule and rhythm; scroll margin clears the sticky navigation */
+  .section {
+    @apply scroll-mt-16 border-t border-hairline py-16 lg:py-24;
   }
 
-  .text-headline {
-    @apply text-3xl lg:text-4xl font-semibold tracking-tight leading-tight text-ink text-balance;
+  /* Three equal columns; every layout below uses these or spans two of them */
+  .columns {
+    @apply grid gap-x-8 md:grid-cols-3;
   }
 
-  .text-title {
-    @apply text-base sm:text-lg font-semibold text-ink;
+  .row {
+    @apply columns gap-y-2 border-t border-hairline py-6;
   }
 
   .text-meta {
-    @apply font-mono text-xs text-muted;
+    @apply shrink-0 text-sm leading-7 tabular-nums text-muted;
   }
 
-  /* Section: one vertical rhythm and a single hairline between sections */
-  .section {
-    @apply py-14 lg:py-20 border-b border-hairline scroll-mt-16;
-  }
-
-  /* The footer draws its own top rule, so the last section drops its bottom one */
-  .section:last-child {
-    @apply border-b-0;
-  }
-
-  .fact-label {
-    @apply block text-sm text-muted mb-1;
-  }
-
-  .fact-value {
-    @apply text-sm font-medium text-ink;
-  }
-
-  /*
-   * Body prose: ink, slightly softened. Muted is reserved for dates, tags, and labels.
-   * 56ch, because IBM Plex's '0' is wider than its average glyph: this lands near 72 characters.
-   */
-  .body-text {
-    @apply text-ink/80 leading-relaxed max-w-[56ch];
-  }
-
-  /* The one link style for in-content links: ink text, hairline underline, accent on hover */
   .text-link {
-    @apply inline-flex min-h-11 items-center gap-1 text-sm font-medium text-ink underline decoration-hairline decoration-1 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors;
+    @apply text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent transition-colors;
   }
 
-  .nav-link {
-    @apply relative min-h-11 inline-flex items-center text-sm font-medium text-muted outline-none transition-colors;
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center border border-ink px-5 text-sm font-medium transition-colors;
   }
 
-  .nav-link::after {
-    content: "";
-    @apply absolute left-0 right-0 bottom-1.5 h-px bg-accent scale-x-0 transition-transform origin-left;
+  .button-solid {
+    @apply button bg-ink text-paper hover:bg-ink/85;
   }
 
-  .nav-link:hover,
-  .nav-link:focus-visible,
-  .nav-link-active {
-    @apply text-ink;
-  }
-
-  .nav-link:focus-visible::after,
-  .nav-link-active::after {
-    @apply scale-x-100;
-  }
-
-  /* Reading: a real recorded measurement, set in mono as data */
-  .reading {
-    @apply font-mono text-ink text-sm font-medium;
-  }
-
-  /*
-   * Split section: intro in columns 1-5, content in 6-12, in every middle section.
-   * The intro sticks on wide screens so the headline stays beside a long right column.
-   */
-  .split {
-    @apply grid gap-8 lg:grid-cols-12 lg:gap-8;
-  }
-
-  .split-intro {
-    @apply lg:col-span-5 lg:pr-12 lg:sticky lg:top-24 lg:self-start;
-  }
-
-  .split-headline {
-    @apply text-[1.75rem] lg:text-[2.25rem] font-semibold tracking-[-0.02em] leading-[1.15] text-accent text-balance;
-  }
-
-  /* Starts right at column 6; prose inside caps its own measure with .body-text */
-  .split-body {
-    @apply min-w-0 lg:col-span-7;
-  }
-
-  /* Row: one item in a split body, separated from the next by a hairline */
-  .row {
-    @apply py-6 border-t border-hairline;
-  }
-
-  .row:first-child {
-    @apply border-t-0 pt-0;
-  }
-
-  .row-head {
-    @apply flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6;
-  }
-
-  /* Tags as one quiet comma-separated line instead of a cluster of chips */
-  .tag-line {
-    @apply mt-3 text-sm text-muted;
-  }
-
-  /* A group heading inside a split body, one step above the row titles it groups */
-  .group-title {
-    @apply text-xl font-semibold tracking-[-0.01em] text-accent pb-4 mb-6 border-b border-accent;
-  }
-
-  .project-group + .project-group {
-    @apply mt-16;
-  }
-
-  .group-title + .row {
-    @apply border-t-0 pt-0;
-  }
-
-  /* Gallery strip: scrolled by the visitor, snapping to each photo's leading edge */
-  .gallery-strip {
-    @apply flex gap-3 lg:gap-4 overflow-x-auto snap-x snap-mandatory pb-4;
-    scrollbar-width: thin;
-    scrollbar-color: rgb(var(--hairline)) transparent;
-  }
-
-  .gallery-item {
-    @apply shrink-0 snap-start;
+  .button-outline {
+    @apply button text-ink hover:bg-ink hover:text-paper;
   }
 }

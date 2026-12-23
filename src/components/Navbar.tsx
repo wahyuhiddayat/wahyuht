@@ -1,124 +1,74 @@
-'use client';
+"use client";
 
-import { useActiveSection } from '@/hooks/useActiveSection';
-import ThemeSwitcher from './ThemeSwitcher';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
+import ThemeSwitcher from "./ThemeSwitcher";
+import { personalData } from "@/data/personal";
 
-type NavItem = {
-  id: string;
-  label: string;
-};
-
-const NAV_ITEMS: NavItem[] = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Work' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'education', label: 'Education' },
-  { id: 'gallery', label: 'Gallery' },
-  { id: 'contact', label: 'Contact' },
+const NAV_ITEMS = [
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "contact", label: "Contact" },
 ];
 
-const DESKTOP_NAV_ITEMS = NAV_ITEMS.filter(({ id }) =>
-  ['about', 'experience', 'projects', 'gallery', 'contact'].includes(id),
-);
-
-export default function Navbar() {
-  const { activeSection } = useActiveSection();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+/** Returns the id of the last section whose top has passed the upper part of the screen, or an empty string above them all. */
+function useActiveSection() {
+  const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
-    const closeMenu = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsMenuOpen(false);
+    const updateActiveSection = () => {
+      const readingLine = window.innerHeight * 0.4;
+      const isAtPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const passedSections = [...document.querySelectorAll("section[id]")].filter(
+        (section) => isAtPageEnd || section.getBoundingClientRect().top <= readingLine,
+      );
+      setActiveSection(passedSections.at(-1)?.id ?? "");
     };
 
-    window.addEventListener('keydown', closeMenu);
-    return () => window.removeEventListener('keydown', closeMenu);
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    // Sections have no position until the page is laid out, and no scroll event follows that.
+    const pageResizeObserver = new ResizeObserver(updateActiveSection);
+    pageResizeObserver.observe(document.body);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      pageResizeObserver.disconnect();
+    };
   }, []);
 
-  const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
-    setIsMenuOpen(false);
-  };
+  return activeSection;
+}
+
+/** Shows the site name and section links in a bar that stays on screen and marks the current section. */
+export default function Navbar() {
+  const activeSection = useActiveSection();
 
   return (
-    <div className="sticky top-0 z-50 bg-paper border-b border-hairline">
-      <nav className="max-w-[1600px] mx-auto px-6 lg:px-8 h-16 flex items-center" aria-label="Primary">
-        <button
-          type="button"
-          onClick={() => scrollToSection('home')}
-          className="group min-h-11 flex items-center text-sm font-semibold text-ink outline-none focus-visible:underline"
-        >
-          Wahyu Hidayat
-          <span className="text-accent transition-transform group-hover:translate-x-0.5" aria-hidden="true">.</span>
-        </button>
-
-        <div className="hidden md:flex items-center gap-7 ml-auto">
-          {DESKTOP_NAV_ITEMS.map(({ id, label }) => {
+    <div className="sticky top-0 z-50 border-b border-hairline bg-paper">
+      <nav className="page flex h-16 items-center justify-between" aria-label="Primary">
+        <a href="#home" className="hidden min-h-11 items-center font-semibold text-ink sm:inline-flex">
+          {personalData.name}
+        </a>
+        <div className="flex h-full flex-1 items-center gap-6 sm:flex-none sm:gap-8">
+          {NAV_ITEMS.map(({ id, label }) => {
             const isActive = activeSection === id;
             return (
-              <button
+              <a
                 key={id}
-                type="button"
-                onClick={() => scrollToSection(id)}
-                aria-current={isActive ? 'page' : undefined}
-                className={`nav-link ${isActive ? 'nav-link-active' : ''}`}
+                href={`#${id}`}
+                aria-current={isActive ? "true" : undefined}
+                className={`-mb-px inline-flex h-full items-center border-b text-sm transition-colors hover:text-ink ${
+                  isActive ? "border-ink text-ink" : "border-transparent text-muted"
+                }`}
               >
                 {label}
-              </button>
+              </a>
             );
           })}
-          <ThemeSwitcher />
-        </div>
-
-        <div className="md:hidden ml-auto flex items-center gap-2">
-          <ThemeSwitcher />
-          <button
-            type="button"
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setIsMenuOpen((open) => !open)}
-            className="min-h-11 min-w-14 text-sm font-medium text-ink outline-none focus-visible:underline"
-          >
-            {isMenuOpen ? 'Close' : 'Menu'}
-          </button>
+          <div className="-mr-3.5 ml-auto sm:ml-0">
+            <ThemeSwitcher />
+          </div>
         </div>
       </nav>
-
-      <AnimatePresence initial={false}>
-        {isMenuOpen && (
-          <motion.div
-            id="mobile-navigation"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden overflow-hidden border-t border-hairline bg-paper"
-          >
-            <div className="max-w-[1600px] mx-auto px-6 lg:px-8 py-4 grid grid-cols-2 gap-x-6">
-              {NAV_ITEMS.map(({ id, label }) => {
-                const isActive = activeSection === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => scrollToSection(id)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`min-h-14 flex items-center justify-between border-b border-hairline text-left text-base outline-none focus-visible:underline ${
-                      isActive ? 'text-accent' : 'text-ink'
-                    }`}
-                  >
-                    {label}
-                    <span aria-hidden="true">&#8595;</span>
-                  </button>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

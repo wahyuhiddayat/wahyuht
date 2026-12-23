@@ -1,65 +1,29 @@
-import Image from "next/image";
+import Photo from "@/components/Photo";
 import { personalData } from "@/data/personal";
 
-/** Introduces Wahyu: name, status, and a short sequence of photographs. */
+/** Greets the visitor beside one photo, with the text spanning the photo's height; the greeting comes first on small screens. */
 export default function HeroSection() {
   return (
-    <section id="home" className="border-b border-hairline scroll-mt-16 pt-10 pb-12 lg:pt-16 lg:pb-16">
-      <div className="grid gap-8 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-8">
-          <h1 className="text-display mb-6">{personalData.greeting}</h1>
-
-          <p className="text-xl sm:text-2xl text-ink/80 leading-snug max-w-[34ch] text-balance">
-            {personalData.tagline}
-          </p>
-
-          <p className="mt-5 max-w-lg text-muted leading-relaxed">
-            {personalData.casualNote}
-          </p>
+    <section id="home" className="columns scroll-mt-16 gap-y-12 py-12 lg:py-20">
+      <div className="flex flex-col justify-between gap-10 md:order-last md:col-span-2">
+        <div>
+          <h1>{personalData.greeting}</h1>
+          <p className="mt-6 text-lg text-ink/80 lg:text-2xl lg:leading-normal">{personalData.tagline}</p>
+          <p className="mt-4 text-muted lg:text-lg">{personalData.casualNote}</p>
         </div>
-
-        <div className="lg:col-span-4 lg:text-right space-y-1">
-          <a
-            href="#contact"
-            className="min-h-11 text-sm font-medium text-ink inline-flex items-center gap-2 lg:justify-end hover:text-accent transition-colors"
-          >
-            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-accent" />
-            {personalData.availability}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a href="#contact" className="button-solid">
+            Get in touch
           </a>
-          <p className="text-meta">{personalData.location} (GMT+7)</p>
+          <p className="text-sm text-muted">{personalData.location}</p>
         </div>
       </div>
-
-      <div className="mt-12 lg:mt-16">
-        <div className="grid grid-cols-3 md:grid-cols-5 gap-3 lg:gap-4">
-          {personalData.heroPhotos.map((photo) => {
-            const isWide = photo.width > photo.height;
-            return (
-              <Image
-                key={photo.src}
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                sizes={isWide ? "(min-width: 768px) 40vw, 100vw" : "(min-width: 768px) 20vw, 33vw"}
-                priority
-                quality={75}
-                className={
-                  isWide
-                    ? "col-span-3 order-last aspect-[4/3] md:col-span-2 md:order-none md:aspect-auto w-full h-full object-cover"
-                    : "aspect-[2/3] w-full h-full object-cover"
-                }
-              />
-            );
-          })}
-        </div>
-        <a
-          href="#gallery"
-          className="mt-3 text-link"
-        >
-          More photos <span aria-hidden="true" className="text-accent">&darr;</span>
-        </a>
-      </div>
+      <Photo
+        photo={personalData.photos.cafe}
+        ratio="aspect-square"
+        sizes="(min-width: 1280px) 384px, (min-width: 768px) 31vw, 100vw"
+        priority
+      />
     </section>
   );
 }

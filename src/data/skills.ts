@@ -4,10 +4,10 @@ export interface SkillCategory {
 }
 
 export const skillsData: SkillCategory[] = [
-  { title: "Languages", skills: "Python, JavaScript, TypeScript, Java, Go, Dart, SQL" },
-  { title: "AI & Machine Learning", skills: "Natural Language Processing, Computer Vision, Deep Learning, LLMs, RAG" },
-  { title: "ML Frameworks", skills: "PyTorch, TensorFlow, Scikit-learn, Hugging Face, OpenCV" },
-  { title: "Web & Frameworks", skills: "React, Next.js, Vue.js, Django, Spring Boot, FastAPI, Flutter, Bun, Streamlit" },
-  { title: "Data & Analytics", skills: "Pandas, NumPy, Matplotlib, Seaborn, PostgreSQL, Elasticsearch, Pinecone, FAISS" },
-  { title: "Tools & Cloud", skills: "Git, Docker, Kubernetes, AWS, GCP, Prometheus, Grafana, Jupyter" },
+  { title: "Languages", skills: "Python, SQL, Java, Go, TypeScript, JavaScript, Dart, HTML/CSS, Shell" },
+  { title: "AI & Machine Learning", skills: "Natural Language Processing, Computer Vision, Deep Learning, LLMs, RAG, PyTorch, TensorFlow, scikit-learn, Hugging Face, OpenCV" },
+  { title: "Data Science & Analytics", skills: "Statistical Analysis, Experimental Design, Social Network Analysis, Data Visualization, Web Scraping, pandas, Tableau" },
+  { title: "Web & Mobile", skills: "FastAPI, Django, Spring Boot, React, Next.js, Vue.js, Flutter, Streamlit, Tailwind CSS" },
+  { title: "Databases & Search", skills: "PostgreSQL, Supabase, Elasticsearch, Qdrant, Pinecone, ChromaDB, FAISS, Apache Spark, Hadoop" },
+  { title: "Cloud & DevOps", skills: "Docker, Kubernetes, AWS, GCP, Serverless, RabbitMQ, Prometheus, Grafana, Git" },
 ];

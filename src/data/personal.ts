@@ -2,116 +2,45 @@ export const personalData = {
   name: "Wahyu Hidayat",
   siteUrl: "https://wahyyuht.com",
   greeting: "Hi, I'm Wahyu 👋",
-  tagline: "Computer Science graduate from Universitas Indonesia with experience in business analytics, AI engineering, and software engineering.",
+  tagline: "Computer Science graduate from Universitas Indonesia with experience in data science and analytics, AI engineering, and software engineering.",
+  /** Shown in search results and link previews; opens with the tagline. */
+  metaDescription: "Computer Science graduate from Universitas Indonesia with experience in data science and analytics, AI engineering, and software engineering. Skilled in machine learning, LLM-based applications, data analysis, and data visualization using Python.",
   bio: "My experience includes data analysis, developing and evaluating machine learning models, building AI-based applications, and working on business analysis and process improvement. Within AI, I've focused on natural language processing, large language models, and information retrieval. I'm also interested in how data and technology can be used to understand business needs and support decision-making.",
-  interests: "Business Analysis, Data Analytics, Business Intelligence, Data Science, and AI/ML Engineering",
   casualNote: "When I'm not coding, I'm probably at a coffee shop or exploring new tech. ☕️",
   location: "Jakarta, Indonesia",
-  languages: "English, Indonesian",
-  personality: "ESFJ-T",
-  availability: "Open for opportunities",
-  profileImage: "/images/profile/portrait.jpg",
-  heroPhotos: [
-    {
-      src: "/images/photos/graduation-rektorat-lake.webp",
-      alt: "Wahyu in graduation attire near the Universitas Indonesia rectorate",
-      width: 800,
-      height: 1200,
+  photos: {
+    cafe: {
+      src: "/images/photos/cafe.webp",
+      alt: "Wahyu in a white T-shirt at a coffee shop table, looking out of the window",
     },
-    {
-      src: "/images/photos/thesis-committee.webp",
-      alt: "Wahyu with his thesis examining committee after the defense",
-      width: 1100,
-      height: 825,
-    },
-    {
-      src: "/images/photos/campus-dusk-yellow-jacket.webp",
-      alt: "Wahyu wearing a yellow university jacket on campus at dusk",
-      width: 900,
-      height: 1200,
-    },
-    {
+    telkom: {
       src: "/images/photos/telkom-display.webp",
-      alt: "Wahyu standing in front of a red Telkom Indonesia display",
-      width: 900,
-      height: 1200,
+      alt: "Wahyu wearing an intern lanyard in front of a red Telkom Indonesia display",
+      caption: "At Telkom Indonesia during my internship.",
     },
-  ],
-  galleryPhotos: [
-    {
-      src: "/images/photos/graduation-night-sitting.webp",
-      alt: "Wahyu sitting outdoors in graduation attire at night",
-      width: 800,
-      height: 1200,
+    campus: {
+      src: "/images/photos/campus-dusk-yellow-jacket.webp",
+      alt: "Wahyu in a yellow Universitas Indonesia jacket on a campus lawn at dusk",
+      caption: "On campus at dusk.",
     },
-    {
-      src: "/images/photos/pwc-office-visit.webp",
-      alt: "Wahyu and colleagues visiting the PwC office",
-      width: 1200,
-      height: 900,
+    faculty: {
+      src: "/images/photos/fasilkom-building.webp",
+      alt: "Wahyu in a graduation gown against a brick wall that reads Fakultas Ilmu Komputer",
+      caption: "Outside the Faculty of Computer Science.",
     },
-    {
-      src: "/images/photos/friends-outdoors.webp",
-      alt: "Wahyu and friends standing together outdoors",
-      width: 1200,
-      height: 941,
-    },
-    {
-      src: "/images/photos/university-event-group.webp",
-      alt: "Group photo at an indoor university event",
-      width: 1200,
-      height: 858,
-    },
-    {
-      src: "/images/photos/gojek-office-visit.webp",
-      alt: "Wahyu and friends visiting a Gojek office",
-      width: 960,
-      height: 1200,
-    },
-    {
+    graduation: {
       src: "/images/photos/graduation-floor.webp",
-      alt: "Wahyu sitting on a wooden floor, photographed from above",
-      width: 1200,
-      height: 800,
+      alt: "Wahyu in a graduation stole sitting on a wooden floor, photographed from above",
     },
-    {
-      src: "/images/photos/faculty-brick-wall.webp",
-      alt: "Wahyu standing near a brick faculty building",
-      width: 1200,
-      height: 800,
-    },
-    {
-      src: "/images/photos/event-group-selfie.webp",
-      alt: "Group selfie at an indoor event",
-      width: 675,
-      height: 1200,
-    },
-    {
-      src: "/images/photos/event-seated-friends.webp",
-      alt: "Wahyu and friends seated together at an indoor event",
-      width: 900,
-      height: 1200,
-    },
-    {
-      src: "/images/photos/campus-walk.webp",
-      alt: "Wahyu walking outdoors beside a university building",
-      width: 800,
-      height: 1200,
-    },
-    {
-      src: "/images/photos/thesis-defense.webp",
-      alt: "Wahyu at his thesis defense at Fakultas Ilmu Komputer UI",
-      width: 660,
-      height: 1100,
-    },
-    {
-      src: "/images/photos/staircase-night.webp",
-      alt: "Wahyu sitting on a staircase at night",
-      width: 800,
-      height: 1200,
-    },
+  },
+  socials: [
+    { label: "GitHub", url: "https://github.com/wahyuhiddayat" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/wahyyuht/" },
+    { label: "Spotify", url: "https://open.spotify.com/user/wahyuuhidaayat" },
+    { label: "Instagram", url: "https://www.instagram.com/wahyyuht/" },
+    { label: "Medium", url: "https://wahyuuhidaayat.medium.com/" },
   ],
-  email: "wahyuuhidaayat@gmail.com",
+  email: "wahyyuht@gmail.com",
   contact: {
     description: "Open to exciting projects, collaborations, or a quick hello."
   }

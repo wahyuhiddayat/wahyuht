@@ -1,74 +1,73 @@
-import SplitSection from "@/components/SplitSection";
-import { projectsData, type ProjectCategory, type ProjectDetail } from "@/data/projects";
-import { sectionIntros } from "@/data/sections";
+import { projectsData, type ProjectDetail } from "@/data/projects";
 
-// Analytics first: it leads Wahyu's current direction toward business-facing data work.
-const PROJECT_GROUPS: { category: ProjectCategory; title: string }[] = [
-  { category: "analytics", title: "Data and Business Analytics" },
-  { category: "ai", title: "AI and Machine Learning" },
-  { category: "software", title: "Software" },
-];
+const THESIS_TITLE = "Vectorless vs. Vector Retrieval for Legal Documents";
 
-/** Provides the links available for a project, in the shared in-content link style. */
-function ProjectLinks({ links }: { links?: ProjectDetail["links"] }) {
-  if (!links || (!links.website && !links.github)) return null;
+/** Links to a project's demo and repository, when it has them. */
+function ProjectLinks({ links }: Pick<ProjectDetail, "links">) {
+  if (!links) return null;
 
   return (
-    <div className="mt-2 flex gap-6">
+    <p className="mt-3 flex gap-5 text-sm">
       {links.website && (
         <a href={links.website} target="_blank" rel="noopener noreferrer" className="text-link">
-          Live demo <span aria-hidden="true" className="text-accent">&#8599;</span>
+          Live demo
         </a>
       )}
       {links.github && (
         <a href={links.github} target="_blank" rel="noopener noreferrer" className="text-link">
-          Source code <span aria-hidden="true" className="text-accent">&#8599;</span>
+          Source code
         </a>
       )}
-    </div>
+    </p>
   );
 }
 
-/** Shows one project as a row: title and year, what it is, its result, tools, and links. */
-function ProjectRow({ title, description, date, metric, skills, links }: ProjectDetail) {
-  return (
-    <article className="row">
-      <div className="row-head">
-        <h4 className="text-title text-balance">{title}</h4>
-        <span className="text-meta whitespace-nowrap">{date}</span>
-      </div>
-      <p className="mt-2 body-text">{description}</p>
-      {metric && <p className="reading mt-3">{metric}</p>}
-      <p className="tag-line">{skills.join(", ")}</p>
-      <ProjectLinks links={links} />
-    </article>
-  );
-}
-
-/** Renders every project at equal weight, grouped by the kind of work it shows. */
+/** Leads with the thesis across the full width, then every other project in a three-column grid. */
 export default function ProjectsSection() {
+  const thesis = projectsData.find((project) => project.title === THESIS_TITLE);
+  const otherProjects = projectsData
+    .filter((project) => project !== thesis)
+    .sort((first, second) => Number(second.featured ?? false) - Number(first.featured ?? false));
+
   return (
-    <SplitSection
-      id="projects"
-      intro={sectionIntros.projects}
-      aside={
-        <a href="https://github.com/wahyuhiddayat" target="_blank" rel="noopener noreferrer" className="text-link">
-          All on GitHub <span aria-hidden="true" className="text-accent">&#8599;</span>
-        </a>
-      }
-    >
-      {PROJECT_GROUPS.map((group) => (
-        <section key={group.category} className="project-group" aria-labelledby={`projects-${group.category}`}>
-          <h3 id={`projects-${group.category}`} className="group-title">
-            {group.title}
-          </h3>
-          {projectsData
-            .filter((project) => project.category === group.category)
-            .map((project) => (
-              <ProjectRow key={project.title} {...project} />
-            ))}
-        </section>
-      ))}
-    </SplitSection>
+    <section id="projects" className="section">
+      <h2>Projects</h2>
+      {thesis && (
+        <article className="columns mt-10 gap-y-6 border-t border-hairline pb-12 pt-6">
+          <div className="md:col-span-2">
+            <h3 className="text-2xl lg:text-3xl lg:leading-tight">{thesis.title}</h3>
+            <p className="mt-4 max-w-[40rem] text-lg leading-relaxed text-ink/80">{thesis.description}</p>
+          </div>
+          <dl className="grid content-start gap-4 text-sm">
+            <div>
+              <dt className="text-muted">Year</dt>
+              <dd className="text-base text-ink">{thesis.date}</dd>
+            </div>
+            <div>
+              <dt className="text-muted">Result</dt>
+              <dd className="text-base tabular-nums text-ink">{thesis.metric}</dd>
+            </div>
+            <div>
+              <dt className="text-muted">Tools</dt>
+              <dd className="text-base text-ink">{thesis.skills.join(", ")}</dd>
+            </div>
+          </dl>
+        </article>
+      )}
+      <div className="columns gap-y-10">
+        {otherProjects.map(({ title, description, date, metric, skills, links }) => (
+          <article key={title} className="border-t border-hairline pt-6">
+            <div className="flex justify-between gap-4">
+              <h3>{title}</h3>
+              <span className="text-meta">{date}</span>
+            </div>
+            <p className="mt-2 text-ink/80">{description}</p>
+            {metric && <p className="mt-3 text-sm font-medium tabular-nums text-ink">{metric}</p>}
+            <p className="mt-3 text-sm text-muted">{skills.join(", ")}</p>
+            <ProjectLinks links={links} />
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }

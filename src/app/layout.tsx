@@ -1,21 +1,14 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Arimo } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { generatePersonSchema, generateWebsiteSchema } from "@/lib/structured-data";
 import { personalData } from "@/data/personal";
 
-const plexSans = IBM_Plex_Sans({
+const arimo = Arimo({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-body",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
@@ -23,7 +16,7 @@ export const metadata: Metadata = {
     default: "Wahyu Hidayat | AI, Data & Software Engineer",
     template: "%s | Wahyu Hidayat"
   },
-  description: "Computer Science graduate from Universitas Indonesia specializing in Data Science, Machine Learning, and AI. Building intelligent solutions with clean code and practical insights.",
+  description: personalData.metaDescription,
   keywords: [
     "Wahyu Hidayat",
     "Data Scientist", 
@@ -53,7 +46,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: personalData.siteUrl,
     title: 'Wahyu Hidayat | AI, Data & Software Engineer',
-    description: 'Computer Science graduate from Universitas Indonesia specializing in Data Science, Machine Learning, and AI. Building intelligent solutions with clean code and practical insights.',
+    description: personalData.metaDescription,
     siteName: 'Wahyu Hidayat Portfolio',
     images: [
       {
@@ -67,7 +60,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Wahyu Hidayat | AI, Data & Software Engineer',
-    description: 'Computer Science graduate from Universitas Indonesia specializing in Data Science, Machine Learning, and AI.',
+    description: personalData.metaDescription,
     images: ['/images/profile/portrait.jpg'],
   },
   robots: {
@@ -105,7 +98,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${plexSans.variable} ${plexMono.variable} font-sans`}>
+      <body className={`${arimo.variable} font-sans`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -113,55 +106,24 @@ export default function RootLayout({
           disableTransitionOnChange={true}
         >
           <Navbar />
-          <main className="max-w-[1600px] mx-auto px-6 lg:px-8 py-8 min-h-screen">{children}</main>
-          <footer className="max-w-[1600px] mx-auto px-6 lg:px-8 py-8 border-t border-hairline flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              <a
-                href="https://github.com/wahyuhiddayat"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted hover:text-accent transition-colors"
-              >
-                GitHub
-              </a>
-              <a
-                href="https://www.linkedin.com/in/wahyyuht/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted hover:text-accent transition-colors"
-              >
-                LinkedIn
-              </a>
-              <a
-                href="https://open.spotify.com/user/wahyuuhidaayat"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted hover:text-accent transition-colors"
-              >
-                Spotify
-              </a>
-              <a
-                href="https://www.instagram.com/wahyyuht/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted hover:text-accent transition-colors"
-              >
-                Instagram
-              </a>
-              <a
-                href="https://wahyuuhidaayat.medium.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted hover:text-accent transition-colors"
-              >
-                Medium
-              </a>
-            </div>
-            <div className="flex items-center gap-6 font-mono text-xs text-muted">
-              <p>&copy; {new Date().getFullYear()} Wahyu Hidayat</p>
-              <a href="#home" className="hover:text-accent transition-colors">
-                Back to top &uarr;
-              </a>
+          <main className="page">{children}</main>
+          <footer className="border-t border-hairline">
+            <div className="page flex flex-col gap-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                {personalData.socials.map(({ label, url }) => (
+                  <li key={label}>
+                    <a href={url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex items-center gap-6">
+                <p>&copy; {new Date().getFullYear()} Wahyu Hidayat</p>
+                <a href="#home" className="transition-colors hover:text-ink">
+                  Back to top
+                </a>
+              </div>
             </div>
           </footer>
         </ThemeProvider>
