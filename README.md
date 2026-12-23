@@ -1,6 +1,6 @@
 Personal portfolio for Wahyu Hidayat, live at [wahyyuht.com](https://wahyyuht.com).
 
-A single-page Next.js site. All content (experience, projects, skills, education) lives in typed data files under `src/data/`, not hardcoded into components.
+A Next.js site with one main page and a page about the thesis. All content (experience, projects, thesis, skills, education) lives in typed data files under `src/data/`, not hardcoded into components.
 
 ## Stack
 
@@ -25,5 +25,5 @@ There is no test suite configured.
 - `src/app/` — routes, layout, and metadata (`sitemap.ts`, `robots.ts`, `manifest.ts`)
 - `src/components/sections/` — one component per page section (Hero, Experience, Projects, ...), presentational only
 - `src/components/` — shared UI (Navbar, Photo, ThemeSwitcher, ...)
-- `src/data/` — typed content: personal info, experience, education, projects, skills
+- `src/data/` — typed content: personal info, experience, education, projects, thesis, skills
 - `src/lib/` — structured data (JSON-LD) generation

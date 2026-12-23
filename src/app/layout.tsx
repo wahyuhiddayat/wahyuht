@@ -83,7 +83,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="!scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -120,7 +120,7 @@ export default function RootLayout({
               </ul>
               <div className="flex items-center gap-6">
                 <p>&copy; {new Date().getFullYear()} Wahyu Hidayat</p>
-                <a href="#home" className="py-2 transition-colors hover:text-ink">
+                <a href="#top" className="py-2 transition-colors hover:text-ink">
                   Back to top
                 </a>
               </div>

@@ -1,4 +1,5 @@
 import { personalData } from './personal';
+import { thesisData } from './thesis';
 
 export interface ProjectDetail {
   title: string;
@@ -9,6 +10,8 @@ export interface ProjectDetail {
   imageUrl?: string;
   skills: string[];
   metric?: string;
+  /** Path of the project's own page on this site. */
+  pagePath?: string;
   links?: {
     website?: string;
     github?: string;
@@ -17,12 +20,13 @@ export interface ProjectDetail {
 
 export const projectsData: ProjectDetail[] = [
   {
-    title: "Vectorless vs. Vector Retrieval for Legal Documents",
+    title: thesisData.title,
     featured: true,
-    description: "My undergraduate thesis compared LLM-based retrieval that navigates document structure with vector search across 308 Indonesian regulations and 713 test queries. The LLM approach scored higher, but used about 150 times the tokens and 16 times the latency per query.",
+    description: "My undergraduate thesis compared vector search with a vectorless approach, where an LLM reads the text itself, on 308 Indonesian regulations. Across 356 test questions, the LLM ranked the right articles higher, but used about 150 times the tokens and took 16 times as long.",
     date: "2026",
-    skills: ["Python", "LLMs", "Qdrant", "BM25", "Evaluation"],
-    metric: "MAP@10: 0.875 (vector) vs. 0.949 (LLM-based)"
+    skills: ["Python", "LLMs", "Embeddings", "Qdrant", "BM25"],
+    metric: "MAP@10: 0.949 (vectorless) vs. 0.875 (vector)",
+    pagePath: thesisData.path
   },
   {
     title: "Multimodal Image Search Engine",

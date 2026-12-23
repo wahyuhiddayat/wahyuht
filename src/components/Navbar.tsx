@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeSwitcher from "./ThemeSwitcher";
 import { personalData } from "@/data/personal";
@@ -40,28 +42,29 @@ function useActiveSection() {
 
 /** Shows the site name and section links in a bar that stays on screen and marks the current section. */
 export default function Navbar() {
-  const activeSection = useActiveSection();
+  const visibleSection = useActiveSection();
+  const activeSection = usePathname().startsWith("/projects/") ? "projects" : visibleSection;
 
   return (
     <div className="sticky top-0 z-50 border-b border-hairline bg-paper">
       <nav className="page flex h-16 items-center justify-between" aria-label="Primary">
-        <a href="#home" className="hidden min-h-11 items-center font-semibold text-ink sm:inline-flex">
+        <Link href="/#home" className="hidden min-h-11 items-center font-semibold text-ink sm:inline-flex">
           {personalData.name}
-        </a>
+        </Link>
         <div className="flex h-full flex-1 items-center gap-6 sm:flex-none sm:gap-8">
           {NAV_ITEMS.map(({ id, label }) => {
             const isActive = activeSection === id;
             return (
-              <a
+              <Link
                 key={id}
-                href={`#${id}`}
+                href={`/#${id}`}
                 aria-current={isActive ? "true" : undefined}
                 className={`-mb-px inline-flex h-full items-center border-b text-sm transition-colors hover:text-ink ${
                   isActive ? "border-ink text-ink" : "border-transparent text-muted"
                 }`}
               >
                 {label}
-              </a>
+              </Link>
             );
           })}
           <div className="-mr-3.5 ml-auto sm:ml-0">

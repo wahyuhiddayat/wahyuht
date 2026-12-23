@@ -1,6 +1,6 @@
+import Link from "next/link";
 import { projectsData, type ProjectDetail } from "@/data/projects";
-
-const THESIS_TITLE = "Vectorless vs. Vector Retrieval for Legal Documents";
+import { thesisData } from "@/data/thesis";
 
 /** Links to a project's demo and repository, when it has them. */
 function ProjectLinks({ links }: Pick<ProjectDetail, "links">) {
@@ -24,7 +24,7 @@ function ProjectLinks({ links }: Pick<ProjectDetail, "links">) {
 
 /** Leads with the thesis across the full width, then every other project: a grid on wide screens, rows on tablets. */
 export default function ProjectsSection() {
-  const thesis = projectsData.find((project) => project.title === THESIS_TITLE);
+  const thesis = projectsData.find((project) => project.pagePath === thesisData.path);
   const otherProjects = projectsData
     .filter((project) => project !== thesis)
     .sort((first, second) => Number(second.featured ?? false) - Number(first.featured ?? false));
@@ -37,6 +37,9 @@ export default function ProjectsSection() {
           <div className="md:col-span-2">
             <h3 className="text-2xl lg:text-3xl lg:leading-tight">{thesis.title}</h3>
             <p className="mt-4 max-w-[40rem] text-lg leading-relaxed text-ink/80">{thesis.description}</p>
+            <Link href={thesisData.path} className="button-outline mt-6">
+              Read about the thesis
+            </Link>
           </div>
           <dl className="grid content-start gap-4 text-sm">
             <div>
