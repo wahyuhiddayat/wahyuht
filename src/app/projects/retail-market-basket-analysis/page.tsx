@@ -1,6 +1,6 @@
-import Image from "next/image";
 import BarComparison from "@/components/BarComparison";
 import ProjectPage, { NoteColumns, Paragraphs } from "@/components/ProjectPage";
+import Screenshot from "@/components/Screenshot";
 import Section from "@/components/Section";
 import { retailData } from "@/data/retail";
 import { createProjectMetadata } from "@/lib/project-metadata";
@@ -20,16 +20,7 @@ export default function RetailPage() {
       links={links}
       visual={
         // The crop keeps the hosting badges at the bottom of the screenshot out of view
-        <div className="relative aspect-[2/1] overflow-hidden rounded-md border border-ink/20">
-          <Image
-            src={screenshot.src}
-            alt={screenshot.alt}
-            fill
-            priority
-            sizes="(min-width: 1280px) 1216px, 100vw"
-            className="object-cover object-top"
-          />
-        </div>
+        <Screenshot {...screenshot} aspect="aspect-[2/1]" sizes="(min-width: 1280px) 1216px, 100vw" priority />
       }
     >
       <Section id="problem" title="The Problem">

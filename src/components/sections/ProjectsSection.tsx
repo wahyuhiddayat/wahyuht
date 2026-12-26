@@ -23,11 +23,11 @@ function ProjectCard({ title, description, skills, date, pagePath }: ProjectDeta
   );
 }
 
-/** Lists projects as one line each: title, tools, and year. */
+/** Lists projects as one line each: title, tools, and year. The title opens the project's own page when it has one, or else its site or code. */
 function ProjectIndex({ projects }: { projects: ProjectDetail[] }) {
   return (
     <ul>
-      {projects.map(({ title, skills, date, links }) => {
+      {projects.map(({ title, skills, date, pagePath, links }) => {
         const projectUrl = links?.website ?? links?.github;
         return (
           <li
@@ -35,7 +35,11 @@ function ProjectIndex({ projects }: { projects: ProjectDetail[] }) {
             className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 border-t border-hairline py-4 md:grid-cols-[5fr_6fr_4rem] md:gap-x-8"
           >
             <h3>
-              {projectUrl ? (
+              {pagePath ? (
+                <Link href={pagePath} className="text-link">
+                  {title}
+                </Link>
+              ) : projectUrl ? (
                 <a href={projectUrl} target="_blank" rel="noopener noreferrer" className="text-link">
                   {title}
                 </a>

@@ -30,7 +30,7 @@ export default function BarComparison({ title, note, scaleMaximum, values }: Bar
           <li key={name}>
             <span className="text-sm text-ink">{name}</span>
             {/* The right padding keeps room for the value beside a full-width bar */}
-            <span className="mt-1.5 flex items-center pr-20">
+            <span className="mt-1.5 flex items-center pr-32">
               <span
                 aria-hidden="true"
                 className={`h-4 shrink-0 rounded-r ${barColor}`}

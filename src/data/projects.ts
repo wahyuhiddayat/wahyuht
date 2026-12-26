@@ -1,5 +1,6 @@
 import { personalData } from './personal';
 import { retailData } from './retail';
+import { tebeiData } from './tebei';
 import { thesisData } from './thesis';
 
 export interface ProjectDetail {
@@ -30,10 +31,12 @@ export const projectsData: ProjectDetail[] = [
     pagePath: thesisData.path
   },
   {
-    title: "Multimodal Image Search Engine",
-    description: "A group project that searches 31,783 Flickr30k photos with text. I built the hybrid retrieval that combines BM25 keyword and CLIP semantic results, plus Gemini query expansion and Rocchio feedback.",
+    title: tebeiData.title,
+    featured: true,
+    description: "A group project that finds a photo among 31,783 from a description in English or Indonesian. I compared 26 search setups and kept one image model, which put the right photo in the top 10 for 74.8% of test queries, up from 47.7%.",
     date: "2026",
-    skills: ["Python", "FastAPI", "CLIP", "BM25", "Gemini"]
+    skills: ["Python", "FastAPI", "SigLIP 2", "Qdrant", "Docker"],
+    pagePath: tebeiData.path
   },
   {
     title: "CV-to-Job Matching Platform",
@@ -50,7 +53,6 @@ export const projectsData: ProjectDetail[] = [
   },
   {
     title: "Political Sentiment Analysis on YouTube",
-    featured: true,
     description: "I built a YouTube Data API pipeline that collected 115K comments from 1,257 political videos. I then classified their sentiment with an Indonesian lexicon extended for slang and negation.",
     date: "2025",
     skills: ["Python", "NLP", "YouTube Data API", "pandas"]

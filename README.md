@@ -25,5 +25,5 @@ There is no test suite configured.
 - `src/app/` — routes, layout, and metadata (`sitemap.ts`, `robots.ts`, `manifest.ts`)
 - `src/components/sections/` — one component per page section (Hero, Experience, Projects, ...), presentational only
 - `src/components/` — shared UI (Navbar, Photo, ThemeSwitcher, ...)
-- `src/data/` — typed content: personal info, experience, education, projects, project pages (`thesis.ts`, `retail.ts`), skills
+- `src/data/` — typed content: personal info, experience, education, projects, project pages (`thesis.ts`, `retail.ts`, `tebei.ts`), skills
 - `src/lib/` — structured data (JSON-LD) generation
