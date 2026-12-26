@@ -1,29 +1,59 @@
-import Photo from "@/components/Photo";
+import Image from "next/image";
 import { personalData } from "@/data/personal";
 
-/** Greets the visitor beside one photo, with the text spanning the photo's height; the greeting comes first on small screens. */
-export default function HeroSection() {
+/** Offers the three quickest ways to reach Wahyu, in white because they sit on the photo. */
+function HeroActions() {
+  const profiles = personalData.socials.filter(({ label }) => label === "LinkedIn" || label === "GitHub");
+
   return (
-    <section id="home" className="columns scroll-mt-16 gap-y-12 py-12 sm:grid-cols-3 lg:py-20">
-      <div className="flex flex-col justify-between gap-10 sm:order-last sm:col-span-2">
-        <div>
-          <h1>{personalData.greeting}</h1>
-          <p className="mt-6 text-lg text-ink/80 lg:text-2xl lg:leading-normal">{personalData.tagline}</p>
-          <p className="mt-4 text-muted lg:text-lg">{personalData.casualNote}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a href="#contact" className="button-solid">
-            Get in touch
-          </a>
-          <p className="text-sm text-muted">{personalData.location}</p>
-        </div>
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+      <a href="#contact" className="button border-white bg-white text-[#1c1917] hover:bg-white/85">
+        Get in touch
+      </a>
+      {profiles.map(({ label, url }) => (
+        <a
+          key={label}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="py-2 text-white underline decoration-white/50 underline-offset-4 hover:decoration-white"
+        >
+          {label}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** Opens on one large photo: the greeting sits over its dark side, or under it on phones. */
+export default function HeroSection() {
+  const { photos, greeting, tagline } = personalData;
+
+  return (
+    <section
+      id="home"
+      className="relative mt-4 scroll-mt-20 overflow-hidden rounded-md bg-[#2a130a] text-white md:flex md:min-h-[min(40rem,80vh)] md:items-end"
+    >
+      {/* Wider than the panel on large screens, which moves Wahyu right and clear of the text */}
+      <div className="relative aspect-square md:absolute md:inset-y-0 md:left-0 md:aspect-auto md:w-[132%]">
+        <Image
+          src={photos.faculty.src}
+          alt={photos.faculty.alt}
+          fill
+          priority
+          sizes="(min-width: 1280px) 1600px, 150vw"
+          className="object-cover object-[55%_50%] md:object-[0_62%]"
+        />
       </div>
-      <Photo
-        photo={personalData.photos.cafe}
-        ratio="aspect-square sm:aspect-[5/7] lg:aspect-square"
-        sizes="(min-width: 2400px) 480px, (min-width: 1920px) 432px, (min-width: 1280px) 384px, (min-width: 640px) 31vw, 100vw"
-        priority
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 hidden bg-[linear-gradient(90deg,#160a05e6,#160a05b8_40%,transparent_66%)] md:block"
       />
+      <div className="relative p-6 md:w-[52%] md:p-10 lg:p-14">
+        <h1 className="text-inherit md:text-4xl lg:text-6xl">{greeting}</h1>
+        <p className="mb-8 mt-5 text-lg lg:text-xl lg:leading-relaxed">{tagline}</p>
+        <HeroActions />
+      </div>
     </section>
   );
 }

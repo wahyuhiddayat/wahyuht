@@ -1,60 +1,54 @@
 import OrganizationLogo from "@/components/OrganizationLogo";
 import Photo from "@/components/Photo";
+import Section from "@/components/Section";
 import { experienceData, type Experience } from "@/data/experience";
 import { personalData } from "@/data/personal";
 
-/** Shows one organization as a row: logo, name and role, one sentence on the work, and the period. */
-function ExperienceItem({ company, logo, url, roles }: Experience) {
-  const [currentRole] = roles;
-  const { position, period, details } = currentRole;
+/** Names an organization, linked when it has a website. */
+function OrganizationName({ company, url }: Pick<Experience, "company" | "url">) {
+  if (!url) return <>{company}</>;
 
   return (
-    <li className="row">
-      <div className="flex gap-3">
-        <OrganizationLogo src={logo} alt={`${company} logo`} />
-        <div>
-          <h3>
-            {url ? (
-              <a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
-                {company}
-              </a>
-            ) : (
-              company
-            )}
-          </h3>
-          <p className="text-sm text-muted">{position}</p>
-        </div>
-      </div>
-      <div className="flex flex-col gap-2 pl-[3.75rem] md:col-span-2 md:pl-0 lg:flex-row lg:justify-between lg:gap-8">
-        {details && <p className="max-w-[36rem] text-ink/80">{details.summary}</p>}
-        <span className="text-meta">{period}</span>
-      </div>
-    </li>
+    <a href={url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">
+      {company}
+    </a>
   );
 }
 
-/** Lists Wahyu's experience, then closes with one row of three equal photos. */
+/** Lists Wahyu's experience beside one photo, which stays in view while the longer list scrolls. */
 export default function ExperienceSection() {
-  const { telkom, campus, faculty } = personalData.photos;
-
   return (
-    <section id="experience" className="section">
-      <h2>Experience</h2>
-      <ol className="mt-10">
-        {experienceData.map((experience) => (
-          <ExperienceItem key={experience.company} {...experience} />
-        ))}
-      </ol>
-      <div className="columns mt-8 gap-y-8 sm:grid-cols-3">
-        {[telkom, campus, faculty].map((photo) => (
-          <Photo
-            key={photo.src}
-            photo={photo}
-            ratio="aspect-[3/2]"
-            sizes="(min-width: 2400px) 480px, (min-width: 1920px) 432px, (min-width: 1280px) 384px, (min-width: 640px) 31vw, 100vw"
-          />
-        ))}
+    <Section id="experience" title="Experience">
+      <div className="grid gap-x-8 gap-y-8 md:grid-cols-12 lg:gap-x-14">
+        <div className="md:col-span-4 lg:col-span-5">
+          <div className="md:sticky md:top-24">
+            <Photo
+              photo={personalData.photos.cafe}
+              ratio="rounded-md aspect-[4/5] md:aspect-[3/4]"
+              sizes="(min-width: 1024px) 40vw, (min-width: 768px) 32vw, 100vw"
+            />
+          </div>
+        </div>
+        <ol className="md:col-span-8 lg:col-span-7">
+          {experienceData.map(({ company, logo, url, roles: [role] }) => (
+            <li key={company} className="border-t border-hairline py-6 first:border-0 first:pt-0">
+              <div className="flex gap-3">
+                <OrganizationLogo src={logo} alt={`${company} logo`} />
+                <div className="flex flex-1 flex-col lg:flex-row lg:justify-between lg:gap-6">
+                  <div>
+                    <h3>{role.position}</h3>
+                    <p className="text-sm text-muted">
+                      <OrganizationName company={company} url={url} />
+                    </p>
+                  </div>
+                  <span className="text-meta">{role.period}</span>
+                </div>
+              </div>
+              <p className="mt-2 text-ink/80 sm:pl-[3.75rem]">{role.details?.summary}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-    </section>
+    </Section>
   );
 }

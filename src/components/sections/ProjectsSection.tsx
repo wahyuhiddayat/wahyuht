@@ -1,78 +1,67 @@
 import Link from "next/link";
+import Section from "@/components/Section";
 import { projectsData, type ProjectDetail } from "@/data/projects";
-import { thesisData } from "@/data/thesis";
 
-/** Links to a project's demo and repository, when it has them. */
-function ProjectLinks({ links }: Pick<ProjectDetail, "links">) {
-  if (!links) return null;
-
+/** Frames one leading project; cards in a row share a height, with the link and year on their last line. */
+function ProjectCard({ title, description, skills, date, pagePath }: ProjectDetail) {
   return (
-    <p className="mt-1 flex gap-5 text-sm">
-      {links.website && (
-        <a href={links.website} target="_blank" rel="noopener noreferrer" className="text-link py-2">
-          Live demo
-        </a>
-      )}
-      {links.github && (
-        <a href={links.github} target="_blank" rel="noopener noreferrer" className="text-link py-2">
-          Source code
-        </a>
-      )}
-    </p>
+    <article className="flex flex-col gap-4 rounded-md border border-ink/20 p-6">
+      <h3>{title}</h3>
+      <p className="text-ink/80">{description}</p>
+      <p className="mt-auto text-sm text-muted">{skills.join(", ")}</p>
+      <p className="flex items-center justify-between gap-4 text-sm">
+        <span className="flex min-h-10 gap-5">
+          {pagePath && (
+            <Link href={pagePath} className="text-link py-2">
+              Read about the project
+            </Link>
+          )}
+        </span>
+        <span className="text-meta">{date}</span>
+      </p>
+    </article>
   );
 }
 
-/** Leads with the thesis across the full width, then every other project: a grid on wide screens, rows on tablets. */
-export default function ProjectsSection() {
-  const thesis = projectsData.find((project) => project.pagePath === thesisData.path);
-  const otherProjects = projectsData
-    .filter((project) => project !== thesis)
-    .sort((first, second) => Number(second.featured ?? false) - Number(first.featured ?? false));
-
+/** Lists projects as one line each: title, tools, and year. */
+function ProjectIndex({ projects }: { projects: ProjectDetail[] }) {
   return (
-    <section id="projects" className="section">
-      <h2>Projects</h2>
-      {thesis && (
-        <article className="columns mt-10 gap-y-6 border-t border-hairline pb-12 pt-6">
-          <div className="md:col-span-2">
-            <h3 className="text-2xl lg:text-3xl lg:leading-tight">{thesis.title}</h3>
-            <p className="mt-4 max-w-[40rem] text-lg leading-relaxed text-ink/80">{thesis.description}</p>
-            <Link href={thesisData.path} className="button-outline mt-6">
-              Read about the thesis
-            </Link>
-          </div>
-          <dl className="grid content-start gap-4 text-sm">
-            <div>
-              <dt className="text-muted">Year</dt>
-              <dd className="text-base text-ink">{thesis.date}</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Result</dt>
-              <dd className="text-base tabular-nums text-ink">{thesis.metric}</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Tools</dt>
-              <dd className="text-base text-ink">{thesis.skills.join(", ")}</dd>
-            </div>
-          </dl>
-        </article>
-      )}
-      <div className="grid gap-x-8 gap-y-8 lg:grid-cols-3 lg:gap-y-10">
-        {otherProjects.map(({ title, description, date, metric, skills, links }) => (
-          <article key={title} className="columns content-start gap-y-2 border-t border-hairline pt-6 lg:grid-cols-1">
-            <div className="flex justify-between gap-4 md:flex-col md:justify-start md:gap-0 lg:flex-row lg:justify-between lg:gap-4">
-              <h3>{title}</h3>
-              <span className="text-meta">{date}</span>
-            </div>
-            <div className="md:col-span-2 lg:col-span-1">
-              <p className="max-w-[36rem] text-ink/80">{description}</p>
-              {metric && <p className="mt-3 text-sm font-medium tabular-nums text-ink">{metric}</p>}
-              <p className="mt-3 text-sm text-muted">{skills.join(", ")}</p>
-              <ProjectLinks links={links} />
-            </div>
-          </article>
+    <ul>
+      {projects.map(({ title, skills, date, links }) => {
+        const projectUrl = links?.website ?? links?.github;
+        return (
+          <li
+            key={title}
+            className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 border-t border-hairline py-4 md:grid-cols-[5fr_6fr_4rem] md:gap-x-8"
+          >
+            <h3>
+              {projectUrl ? (
+                <a href={projectUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+                  {title}
+                </a>
+              ) : (
+                title
+              )}
+            </h3>
+            <p className="order-last col-span-2 text-sm text-muted md:order-none md:col-span-1">{skills.join(", ")}</p>
+            <span className="text-meta md:text-right">{date}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Frames the featured projects as cards, then lists the rest one line each. */
+export default function ProjectsSection() {
+  return (
+    <Section id="projects" title="Projects">
+      <div className="mb-10 grid gap-5 lg:grid-cols-3">
+        {projectsData.filter(({ featured }) => featured).map((project) => (
+          <ProjectCard key={project.title} {...project} />
         ))}
       </div>
-    </section>
+      <ProjectIndex projects={projectsData.filter(({ featured }) => !featured)} />
+    </Section>
   );
 }

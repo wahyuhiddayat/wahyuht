@@ -1,18 +1,32 @@
+import OrganizationLogo from "@/components/OrganizationLogo";
+import Section from "@/components/Section";
+import { educationData } from "@/data/education";
 import { skillsData } from "@/data/skills";
 
-/** Lists the skill categories in a grid that is three columns wide on large screens. */
+/** Joins skills and education in one list, since education is a single entry. */
 export default function SkillsSection() {
   return (
-    <section id="skills" className="section">
-      <h2>Skills</h2>
-      <dl className="columns mt-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+    <Section id="skills" title="Skills and Education">
+      <dl>
         {skillsData.map(({ title, skills }) => (
-          <div key={title} className="border-t border-hairline pt-5">
+          <div key={title} className="grid gap-x-8 gap-y-1 border-t border-hairline py-4 md:grid-cols-[14rem_1fr]">
             <dt className="font-semibold text-ink">{title}</dt>
-            <dd className="mt-1 text-ink/80">{skills}</dd>
+            <dd className="max-w-[42rem] text-ink/80">{skills}</dd>
           </div>
         ))}
       </dl>
-    </section>
+      {educationData.map(({ degree, institution, period, logo }) => (
+        <div key={degree} className="flex gap-3 border-t border-hairline pt-6">
+          <OrganizationLogo src={logo} alt={`${institution} logo`} />
+          <div className="flex flex-1 flex-col sm:flex-row sm:justify-between">
+            <div>
+              <h3>{institution}</h3>
+              <p className="text-ink/80">{degree}</p>
+            </div>
+            <span className="text-meta">{period}</span>
+          </div>
+        </div>
+      ))}
+    </Section>
   );
 }
