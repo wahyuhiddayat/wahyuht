@@ -1,4 +1,5 @@
 import { personalData } from './personal';
+import { retailData } from './retail';
 import { thesisData } from './thesis';
 
 export interface ProjectDetail {
@@ -72,12 +73,13 @@ export const projectsData: ProjectDetail[] = [
     metric: "Validation macro F1: 0.9608 (CNN baseline) vs. 0.9744 (ResNet-34)"
   },
   {
-    title: "Retail Market Basket Analysis",
+    title: retailData.title,
     featured: true,
-    description: "I mined product combinations from 19,946 transactions with FP-Growth to find bundle and cross-sell candidates for each of five customer segments. I also built a Streamlit dashboard that shows the team's segments, product combinations, and anomalies in one place.",
+    description: "In a year of orders from an online gift shop, I mined product combinations with FP-Growth to find bundle and cross-sell candidates for each of five customer segments. I also built a Streamlit dashboard that shows the team's segments, product combinations, and anomalies in one place.",
     date: "2025",
     imageUrl: "/images/projects/anomaly-detection.png",
     skills: ["Python", "FP-Growth", "Streamlit", "pandas"],
+    pagePath: retailData.path,
     links: {
       website: "https://outlier-data.streamlit.app/",
       github: "https://github.com/wahyuhiddayat/anomaly-detection-in-customer-purchasing-pattern"

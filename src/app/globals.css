@@ -97,12 +97,7 @@ body {
     text-wrap: pretty;
   }
 
-  /* Every section opens with the same rule and rhythm; scroll margin clears the sticky navigation */
-  .section {
-    @apply scroll-mt-16 border-t border-hairline py-16 lg:py-24;
-  }
-
-  /* Three equal columns; every layout below uses these or spans two of them */
+  /* Three equal columns; project pages use these or span two of them */
   .columns {
     @apply grid gap-x-8 md:grid-cols-3;
   }

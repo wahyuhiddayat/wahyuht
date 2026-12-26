@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import { personalData } from '@/data/personal'
-import { thesisData } from '@/data/thesis'
+import { projectsData } from '@/data/projects'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = personalData.siteUrl
@@ -12,11 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 1,
     },
-    {
-      url: `${baseUrl}${thesisData.path}`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.8,
-    },
+    ...projectsData.flatMap(({ pagePath }) =>
+      pagePath
+        ? [{ url: `${baseUrl}${pagePath}`, lastModified: new Date(), changeFrequency: 'yearly' as const, priority: 0.8 }]
+        : [],
+    ),
   ]
 }

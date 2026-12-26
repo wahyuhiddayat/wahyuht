@@ -1,4 +1,4 @@
-/** Content of the thesis page. Every figure comes from the defense slides in `slidesUrl`. */
+/** Content of the thesis page. Every figure comes from the defense slides in `links`. */
 
 export type RetrievalMethod = "vectorless" | "vector" | "keyword";
 
@@ -35,11 +35,14 @@ export const thesisData = {
     { label: "Tools", value: "Python, Qdrant, Sentence Transformers, BM25" },
     { label: "Models", value: "DeepSeek V4, BGE-M3, GPT-5, Claude Sonnet 4.6, Gemini 2.5" },
   ],
-  links: {
-    slides: "/slides/vectorless-vs-vector-retrieval.pdf",
-    code: "https://github.com/wahyuhiddayat/vectorless-and-vector-based-retrieval-for-indonesian-legal-documents",
-    dataset: "https://huggingface.co/datasets/wahyyuht/skripsi-data",
-  },
+  links: [
+    { label: "View slides (PDF)", url: "/slides/vectorless-vs-vector-retrieval.pdf" },
+    {
+      label: "Source code",
+      url: "https://github.com/wahyuhiddayat/vectorless-and-vector-based-retrieval-for-indonesian-legal-documents",
+    },
+    { label: "Dataset", url: "https://huggingface.co/datasets/wahyyuht/skripsi-data" },
+  ],
   problem: {
     paragraphs: [
       "People ask about the law in everyday words, but the answer sits in a specific article (pasal), clause (ayat), or detail (rincian) of a regulation. One question can also need several of them at once.",
