@@ -1,3 +1,4 @@
+import { ctScansData } from './ct-scans';
 import { personalData } from './personal';
 import { retailData } from './retail';
 import { tebeiData } from './tebei';
@@ -68,10 +69,11 @@ export const projectsData: ProjectDetail[] = [
     }
   },
   {
-    title: "Biomedical Organ Classification from CT Scans",
-    description: "I trained ResNet-34 from scratch on 49,174 CT images to classify 11 organs.",
+    title: ctScansData.title,
+    description: "A group project that trained seven neural networks from scratch to name 11 organs in CT images. My ResNet-34 scored highest and placed our team 2nd of 6 in the class competition.",
     date: "2025",
     skills: ["PyTorch", "ResNet-34", "Optuna", "Deep Learning"],
+    pagePath: ctScansData.path,
     metric: "Validation macro F1: 0.9608 (CNN baseline) vs. 0.9744 (ResNet-34)"
   },
   {
