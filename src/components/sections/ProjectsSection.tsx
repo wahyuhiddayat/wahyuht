@@ -1,71 +1,48 @@
-import Link from "next/link";
-import Section from "@/components/Section";
+import HomeSection from "@/components/HomeSection";
 import { projectsData, type ProjectDetail } from "@/data/projects";
 
-/** Frames one leading project; cards in a row share a height, with the link and year on their last line. */
-function ProjectCard({ title, description, skills, date, pagePath }: ProjectDetail) {
+/** Shows a project's title, linked to its own page or else to its site or code. */
+function ProjectTitle({ project }: { project: ProjectDetail }) {
+  const url = project.pagePath ?? project.links?.website ?? project.links?.github;
+  if (!url) return project.title;
+
   return (
-    <article className="flex flex-col gap-4 rounded-md border border-ink/20 p-6">
-      <h3>{title}</h3>
-      <p className="text-ink/80">{description}</p>
-      <p className="mt-auto text-sm text-muted">{skills.join(", ")}</p>
-      <p className="flex items-center justify-between gap-4 text-sm">
-        <span className="flex min-h-10 gap-5">
-          {pagePath && (
-            <Link href={pagePath} className="text-link py-2">
-              Read about the project
-            </Link>
-          )}
-        </span>
-        <span className="text-meta">{date}</span>
-      </p>
-    </article>
+    <a href={url} className="text-link">
+      {project.title}
+    </a>
   );
 }
 
-/** Lists projects as one line each: title, tools, and year. The title opens the project's own page when it has one, or else its site or code. */
-function ProjectIndex({ projects }: { projects: ProjectDetail[] }) {
-  return (
-    <ul>
-      {projects.map(({ title, skills, date, pagePath, links }) => {
-        const projectUrl = links?.website ?? links?.github;
-        return (
-          <li
-            key={title}
-            className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 border-t border-hairline py-4 md:grid-cols-[5fr_6fr_4rem] md:gap-x-8"
-          >
-            <h3>
-              {pagePath ? (
-                <Link href={pagePath} className="text-link">
-                  {title}
-                </Link>
-              ) : projectUrl ? (
-                <a href={projectUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-                  {title}
-                </a>
-              ) : (
-                title
-              )}
-            </h3>
-            <p className="order-last col-span-2 text-sm text-muted md:order-none md:col-span-1">{skills.join(", ")}</p>
-            <span className="text-meta md:text-right">{date}</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-/** Frames the featured projects as cards, then lists the rest one line each. */
+/** Describes the featured projects, then names the others, with every year in the last columns. */
 export default function ProjectsSection() {
+  const featuredProjects = projectsData.filter(({ featured }) => featured);
+  const otherProjects = projectsData.filter(({ featured }) => !featured);
+
   return (
-    <Section id="projects" title="Projects">
-      <div className="mb-10 grid gap-5 lg:grid-cols-3">
-        {projectsData.filter(({ featured }) => featured).map((project) => (
-          <ProjectCard key={project.title} {...project} />
+    <HomeSection id="projects" title="Projects">
+      <ul className="space-y-10">
+        {featuredProjects.map((project) => (
+          <li key={project.title} className="lg:grid lg:grid-cols-9 lg:gap-x-8">
+            <div className="lg:col-span-6">
+              <h3>
+                <ProjectTitle project={project} />
+              </h3>
+              <p className="mt-2 max-w-[36rem] text-ink/80">{project.description}</p>
+            </div>
+            <p className="text-meta hidden lg:col-span-3 lg:block">{project.date}</p>
+          </li>
         ))}
-      </div>
-      <ProjectIndex projects={projectsData.filter(({ featured }) => !featured)} />
-    </Section>
+      </ul>
+      <ul className="mt-12 space-y-2">
+        {otherProjects.map((project) => (
+          <li key={project.title} className="flex justify-between gap-x-8 lg:grid lg:grid-cols-9">
+            <span className="lg:col-span-6">
+              <ProjectTitle project={project} />
+            </span>
+            <span className="text-meta lg:col-span-3">{project.date}</span>
+          </li>
+        ))}
+      </ul>
+    </HomeSection>
   );
 }

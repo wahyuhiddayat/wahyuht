@@ -1,32 +1,30 @@
-import Image from "next/image";
+import PhotoCollage, { type PhotoPlace } from "@/components/PhotoCollage";
 import { personalData } from "@/data/personal";
+import { cameraRoll } from "@/data/photos";
 
-/** Closes the page on a panel in the wood color of the graduation photo beside it, the same in both themes. */
+const PLACES: PhotoPlace[] = [
+  { ratio: "aspect-square", className: "xl:left-0 xl:top-0 xl:w-[17.5rem]" },
+  { ratio: "aspect-[3/4]", className: "w-5/6 xl:left-[19.5rem] xl:top-[2.5rem] xl:w-[11rem]" },
+  { ratio: "aspect-[4/3]", className: "xl:left-[13rem] xl:top-[21.5rem] xl:w-[17.5rem]" },
+  { ratio: "aspect-square", className: "xl:left-[32.5rem] xl:top-[4.5rem] xl:w-[24rem]" },
+];
+
+/** Closes the page on the email address beside the rest of the camera roll. */
 export default function ContactSection() {
-  const { photos, email, contact } = personalData;
+  const { email, contact } = personalData;
 
   return (
-    <section
-      id="contact"
-      className="mb-6 mt-20 grid scroll-mt-20 overflow-hidden rounded-md bg-[#dcb287] text-[#1c1917] md:grid-cols-2 lg:mb-8 lg:mt-28"
-    >
-      <div className="flex flex-col justify-center gap-5 p-6 py-10 md:p-10 lg:p-14">
-        <h2 className="text-inherit">Contact</h2>
-        <p className="text-lg">{contact.description}</p>
-        <p className="text-xl font-semibold lg:text-2xl">
-          <a href={`mailto:${email}`} className="break-all underline decoration-[#1c1917]/40 underline-offset-4 hover:decoration-[#1c1917]">
-            {email}
-          </a>
-        </p>
+    <section id="contact" className="scroll-mt-20 pb-16 pt-20 lg:pt-28 xl:grid xl:grid-cols-12 xl:gap-x-8">
+      <div className="xl:col-span-3">
+        <h2>Contact</h2>
+        <p className="mt-4">{contact.description}</p>
+        <a href={`mailto:${email}`} className="text-link mt-1 inline-block py-1">
+          {email}
+        </a>
       </div>
-      <div className="relative aspect-[3/2] md:aspect-auto md:min-h-[26rem]">
-        <Image
-          src={photos.graduation.src}
-          alt={photos.graduation.alt}
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover object-[45%_50%]"
-        />
+      <div className="mt-12 xl:col-span-9 xl:mt-0">
+        <h2 className="mb-6">{cameraRoll.title}</h2>
+        <PhotoCollage photos={cameraRoll.photos} places={PLACES} height="xl:h-[37rem]" />
       </div>
     </section>
   );

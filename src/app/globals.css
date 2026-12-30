@@ -80,15 +80,15 @@ body {
   }
 
   h1 {
-    @apply text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl;
+    @apply text-2xl font-normal leading-tight tracking-[-0.01em] text-ink;
   }
 
   h2 {
-    @apply text-3xl font-semibold leading-tight tracking-[-0.02em] text-ink lg:text-4xl;
+    @apply text-xl font-normal leading-7 text-ink;
   }
 
   h3 {
-    @apply text-lg font-semibold leading-snug text-ink text-balance md:text-base lg:text-lg;
+    @apply text-base font-semibold leading-relaxed text-ink text-balance;
   }
 
   p,

@@ -75,6 +75,7 @@ export const experienceData: Experience[] = [
   {
     company: "Badr Interactive",
     logo: "/images/logos/badr-interactive.png",
+    url: "https://badr.co.id",
     roles: [
       {
         position: "Software Engineer",

@@ -10,7 +10,6 @@ export interface ProjectDetail {
   featured?: boolean;
   description: string;
   date: string;
-  imageUrl?: string;
   skills: string[];
   metric?: string;
   /** Path of the project's own page on this site. */
@@ -62,7 +61,6 @@ export const projectsData: ProjectDetail[] = [
     title: "Sokratech Fraud Risk Analytics",
     description: "For Sokratech's fraud-risk dashboard, I built the risk-score charts and guided onboarding tour in Next.js with test-driven development. I also built the risk-score distribution API, with security tests based on OWASP Top 10.",
     date: "2025",
-    imageUrl: "/images/projects/sokratech.png",
     skills: ["Next.js", "TypeScript", "Jest", "PostgreSQL"],
     links: {
       website: "https://monitoring-fe-next-1277451848.us-central1.run.app/"
@@ -81,7 +79,6 @@ export const projectsData: ProjectDetail[] = [
     featured: true,
     description: "In a year of orders from an online gift shop, I mined product combinations with FP-Growth to find bundle and cross-sell candidates for each of five customer segments. I also built a Streamlit dashboard that shows the team's segments, product combinations, and anomalies in one place.",
     date: "2025",
-    imageUrl: "/images/projects/anomaly-detection.png",
     skills: ["Python", "FP-Growth", "Streamlit", "pandas"],
     pagePath: retailData.path,
     links: {
@@ -93,7 +90,6 @@ export const projectsData: ProjectDetail[] = [
     title: "wahyuht",
     description: "Responsive portfolio website built with Next.js and TypeScript, featuring light and dark themes.",
     date: "2025",
-    imageUrl: "/images/projects/wahyuht.png",
     skills: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     links: {
       website: personalData.siteUrl,
@@ -104,7 +100,6 @@ export const projectsData: ProjectDetail[] = [
     title: "Letterbookd",
     description: "Full-stack social platform for book enthusiasts with a Django web app and Flutter mobile app, enabling profile management, search, and real-time data sync.",
     date: "2023",
-    imageUrl: "/images/projects/letterbookd.png",
     skills: ["Django", "Flutter", "Dart", "Bootstrap", "SQL", "REST API"],
     links: {
       github: "https://github.com/letterbookd/letterbookd"

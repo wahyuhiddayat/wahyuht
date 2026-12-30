@@ -59,7 +59,7 @@ export default function ProjectPage({ path, title, lead, facts, links, visual, c
         <h1 className="mt-4 max-w-[56rem] text-balance">{title}</h1>
         <div className="columns mt-6 gap-y-8 lg:mt-8">
           <div className="md:col-span-2">
-            <p className="max-w-[44rem] text-lg text-ink/80 lg:text-xl lg:leading-relaxed">{lead}</p>
+            <p className="max-w-[38rem] text-ink/80">{lead}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               {links.map(({ label, url }, position) => (
                 <a

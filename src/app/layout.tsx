@@ -107,7 +107,7 @@ export default function RootLayout({
         >
           <Navbar />
           <main className="page">{children}</main>
-          <footer className="border-t border-hairline">
+          <footer>
             <div className="page flex flex-col gap-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
               <ul className="flex flex-wrap gap-x-6">
                 {personalData.socials.map(({ label, url }) => (

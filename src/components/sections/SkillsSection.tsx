@@ -1,32 +1,40 @@
+import HomeSection from "@/components/HomeSection";
 import OrganizationLogo from "@/components/OrganizationLogo";
-import Section from "@/components/Section";
+import OrganizationName from "@/components/OrganizationName";
 import { educationData } from "@/data/education";
 import { skillsData } from "@/data/skills";
 
-/** Joins skills and education in one list, since education is a single entry. */
+/** Lists the degree the same way as a role, then the skills by area. */
 export default function SkillsSection() {
   return (
-    <Section id="skills" title="Skills and Education">
-      <dl>
-        {skillsData.map(({ title, skills }) => (
-          <div key={title} className="grid gap-x-8 gap-y-1 border-t border-hairline py-4 md:grid-cols-[14rem_1fr]">
-            <dt className="font-semibold text-ink">{title}</dt>
-            <dd className="max-w-[42rem] text-ink/80">{skills}</dd>
+    <>
+      <HomeSection id="education" title="Education">
+        {educationData.map(({ degree, institution, period, logo, url }) => (
+          <div key={degree} className="lg:grid lg:grid-cols-9 lg:gap-x-8">
+            <div className="flex gap-3 lg:col-span-6">
+              <OrganizationLogo src={logo} alt="" />
+              <div>
+                <h3>{degree}</h3>
+                <p>
+                  <OrganizationName name={institution} url={url} />
+                </p>
+                <p className="text-meta lg:hidden">{period}</p>
+              </div>
+            </div>
+            <p className="text-meta hidden lg:col-span-3 lg:block">{period}</p>
           </div>
         ))}
-      </dl>
-      {educationData.map(({ degree, institution, period, logo }) => (
-        <div key={degree} className="flex gap-3 border-t border-hairline pt-6">
-          <OrganizationLogo src={logo} alt={`${institution} logo`} />
-          <div className="flex flex-1 flex-col sm:flex-row sm:justify-between">
-            <div>
-              <h3>{institution}</h3>
-              <p className="text-ink/80">{degree}</p>
+      </HomeSection>
+      <HomeSection id="skills" title="Skills">
+        <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+          {skillsData.map(({ title, skills }) => (
+            <div key={title}>
+              <dt className="font-semibold">{title}</dt>
+              <dd className="mt-1 text-ink/80">{skills}</dd>
             </div>
-            <span className="text-meta">{period}</span>
-          </div>
-        </div>
-      ))}
-    </Section>
+          ))}
+        </dl>
+      </HomeSection>
+    </>
   );
 }

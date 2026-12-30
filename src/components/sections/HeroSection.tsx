@@ -1,58 +1,39 @@
-import Image from "next/image";
+import PhotoCollage, { type PhotoPlace } from "@/components/PhotoCollage";
 import { personalData } from "@/data/personal";
+import { openingPhotos } from "@/data/photos";
 
-/** Offers the three quickest ways to reach Wahyu, in white because they sit on the photo. */
-function HeroActions() {
-  const profiles = personalData.socials.filter(({ label }) => label === "LinkedIn" || label === "GitHub");
+const PLACES: PhotoPlace[] = [
+  { ratio: "aspect-[7/5]", className: "xl:left-0 xl:top-0 xl:w-[17.5rem]" },
+  { ratio: "aspect-[5/4]", className: "xl:left-0 xl:top-[17rem] xl:w-[17.5rem]" },
+  { ratio: "aspect-[4/5]", className: "xl:left-[19.5rem] xl:top-[1.5rem] xl:w-[24rem]" },
+  { ratio: "aspect-[4/7]", className: "w-3/4 xl:left-[45.5rem] xl:top-0 xl:w-[11rem]" },
+];
 
-  return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-      <a href="#contact" className="button border-white bg-white text-[#1c1917] hover:bg-white/85">
-        Get in touch
-      </a>
-      {profiles.map(({ label, url }) => (
-        <a
-          key={label}
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="py-2 text-white underline decoration-white/50 underline-offset-4 hover:decoration-white"
-        >
-          {label}
-        </a>
-      ))}
-    </div>
-  );
-}
-
-/** Opens on one large photo: the greeting sits over its dark side, or under it on phones. */
+/** Greets the visitor in a few plain sentences beside a handful of photos, short enough that Experience starts on the first screen. */
 export default function HeroSection() {
-  const { photos, greeting, tagline } = personalData;
+  const { greeting, intro, email, socials } = personalData;
 
   return (
-    <section
-      id="home"
-      className="relative mt-4 scroll-mt-20 overflow-hidden rounded-md bg-[#2a130a] text-white md:flex md:min-h-[min(40rem,80vh)] md:items-end"
-    >
-      {/* Wider than the panel on large screens, which moves Wahyu right and clear of the text */}
-      <div className="relative aspect-square md:absolute md:inset-y-0 md:left-0 md:aspect-auto md:w-[132%]">
-        <Image
-          src={photos.faculty.src}
-          alt={photos.faculty.alt}
-          fill
-          priority
-          sizes="(min-width: 1280px) 1600px, 150vw"
-          className="object-cover object-[55%_50%] md:object-[0_62%]"
-        />
+    <section id="home" className="scroll-mt-20 pt-6 lg:pt-10 xl:grid xl:grid-cols-12 xl:gap-x-8">
+      <div className="max-w-[34rem] xl:col-span-3">
+        <h1>{greeting}</h1>
+        <div className="mt-4 space-y-3">
+          {intro.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <ul className="mt-4 flex flex-wrap gap-x-5">
+          {[{ label: "Email", url: `mailto:${email}` }, ...socials.slice(0, 2)].map(({ label, url }) => (
+            <li key={label}>
+              <a href={url} className="text-link inline-block py-1">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 hidden bg-[linear-gradient(90deg,#160a05e6,#160a05b8_40%,transparent_66%)] md:block"
-      />
-      <div className="relative p-6 md:w-[52%] md:p-10 lg:p-14">
-        <h1 className="text-inherit md:text-4xl lg:text-6xl">{greeting}</h1>
-        <p className="mb-8 mt-5 text-lg lg:text-xl lg:leading-relaxed">{tagline}</p>
-        <HeroActions />
+      <div className="mt-10 xl:col-span-9 xl:mt-0">
+        <PhotoCollage photos={openingPhotos} places={PLACES} height="xl:h-[33.5rem]" />
       </div>
     </section>
   );

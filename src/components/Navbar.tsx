@@ -46,7 +46,7 @@ export default function Navbar() {
   const activeSection = usePathname().startsWith("/projects/") ? "projects" : visibleSection;
 
   return (
-    <div className="sticky top-0 z-50 border-b border-hairline bg-paper">
+    <div className="sticky top-0 z-50 bg-paper">
       <nav className="page flex h-16 items-center justify-between" aria-label="Primary">
         <Link href="/#home" className="hidden min-h-11 items-center font-semibold text-ink sm:inline-flex">
           {personalData.name}
@@ -59,8 +59,8 @@ export default function Navbar() {
                 key={id}
                 href={`/#${id}`}
                 aria-current={isActive ? "true" : undefined}
-                className={`-mb-px inline-flex h-full items-center border-b text-sm transition-colors hover:text-ink ${
-                  isActive ? "border-ink text-ink" : "border-transparent text-muted"
+                className={`inline-flex h-full items-center text-sm underline-offset-8 transition-colors hover:text-ink ${
+                  isActive ? "text-ink underline" : "text-muted"
                 }`}
               >
                 {label}
