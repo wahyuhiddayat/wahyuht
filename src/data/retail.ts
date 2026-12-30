@@ -1,79 +1,66 @@
-/** Content of the retail project page. Figures come from the report and the processed data in the project's repository. */
+/** Content of the retail project page. Figures come from the paper, README, and store plan in the project's repository. */
 export const retailData = {
   path: "/projects/retail-market-basket-analysis",
-  title: "Retail Market Basket Analysis",
+  title: "Anomaly Detection in Customer Purchasing Patterns",
   metaDescription:
-    "A group project on what an online gift shop's customers buy together, mined with FP-Growth for five customer segments and shown in a Streamlit dashboard.",
-  lead: "What do different customers of an online gift shop buy together? I mined product combinations for each of five customer segments, then built the dashboard that puts our team's segments, combinations, and anomalies in one place.",
-  facts: [
-    { label: "Type", value: "Group project, Universitas Indonesia" },
-    { label: "Year", value: "2025" },
-    { label: "My Part", value: "Product combinations and the dashboard" },
-    { label: "Tools", value: "Python, pandas, FP-Growth, Streamlit, Plotly" },
-  ],
+    "A group project on which products an online gift shop's customers buy together, which of those pairs are unusual for their segment, and which hold up on other customers.",
+  byline: "Group project at Universitas Indonesia, 2025",
+  lead: "A pair of products that is unusual for occasional shoppers may be normal for wholesale buyers. Our team grouped the customers of an online gift shop, and I mined what each group buys together. We then looked for the pairs that stand out and the ones reliable enough for marketing.",
   links: [
-    { label: "Live demo", url: "https://outlier-data.streamlit.app/" },
+    { label: "Store plan", url: "https://wahyuhiddayat.github.io/anomaly-detection-in-customer-purchasing-pattern/dashboard/" },
+    {
+      label: "Paper (PDF)",
+      url: "https://github.com/wahyuhiddayat/anomaly-detection-in-customer-purchasing-pattern/blob/main/paper/main.pdf",
+    },
     {
       label: "Source code",
       url: "https://github.com/wahyuhiddayat/anomaly-detection-in-customer-purchasing-pattern",
     },
   ],
   screenshot: {
-    src: "/images/projects/anomaly-detection.png",
-    alt: "Overview tab of the dashboard, with totals for customers, transactions, rules, and revenue above a daily revenue chart and a chart of customers by segment",
+    src: "/images/projects/store-plan.webp",
+    alt: "Illustrated store plan with product shelves, where yellow routes connect eight product pairs that are unusual for casual buyers",
+    caption: "The results as a store plan. Yellow routes connect the pairs that are unusual for casual buyers.",
   },
-  problem: [
-    "The data covers one year of orders at a UK online shop that sells souvenirs and gifts. Some customers bought once as a guest, while others are wholesalers who spent hundreds of thousands of pounds.",
-    "Looking for product combinations across all of them at once would blur those differences. A bundle that suits a casual buyer says little about what a wholesaler needs.",
-  ],
-  spending: {
-    title: "A Few Customers Bring Much of the Revenue",
-    note: "The three highest-spending segments together, 250 of 5,756 customers.",
-    scaleMaximum: 100,
-    values: [
-      { name: "Share of customers", value: 4.3, label: "4.3%" },
-      { name: "Share of revenue", value: 42.5, label: "42.5%", isEmphasized: true },
+  problem: {
+    title: "The Problem",
+    paragraphs: [
+      "The data covers one year of orders at a UK online shop that sells gifts, and many of its customers are wholesalers. After cleaning, 4,319 registered customers were left. The three smallest segments hold about 8% of them, but 52% of the spending.",
+      "Looking for product pairs across all of them at once would blur those differences, so every segment is compared only with itself.",
     ],
   },
-  steps: [
-    {
-      title: "Group the Customers",
-      description:
-        "The team cleaned 541,909 records, then used K-means to split customers into five segments by how recently, how often, and how much they buy.",
-    },
-    {
-      title: "Find What Sells Together",
-      description:
-        "I ran FP-Growth on each segment separately and tuned the minimum support and confidence for each one. It kept 11,988 rules, at most 5,000 per segment.",
-    },
-    {
-      title: "Put It in One Place",
-      description:
-        "I built a Streamlit dashboard where the rules can be filtered by segment and strength, next to the unusual rules the team flagged with Isolation Forest and Local Outlier Factor.",
-    },
-  ],
-  resultsIntro:
-    "Matching sets came up again and again. The Regency tea range leads in two segments, where most orders with one piece also include another.",
+  approach: {
+    title: "What We Did",
+    paragraphs: [
+      "I prepared the 541,909 records. I matched 7,234 cancellations to their original orders, because one customer had canceled a £168,470 purchase after twelve minutes and would have looked like a top spender. I also sorted the products into 259 categories, so that teacups in different colors count as the same item.",
+      "The team used K-means to split customers into five segments by how recently, how often, and how much they buy. I ran FP-Growth on four of them, since the fifth has only three customers. I chose the thresholds by mining rules from half of the customers and checking them on the other half.",
+      "Isolation Forest and Local Outlier Factor then looked for rules that differ from the rest of their segment.",
+    ],
+  },
+  results: {
+    title: "What Sells Together",
+    paragraphs: [
+      "I found 1,275 rules. In the three largest segments, 95% to 100% of them also held for customers they were not mined from. These are the strongest ones per segment that were stable and not flagged as unusual.",
+    ],
+  },
   combinations: [
-    { segment: "Casual Buyers", customers: "3,552 customers", pair: "Spice tins, then cake tins", strength: "In 77% of orders with spice tins, 6 times the usual rate" },
-    { segment: "Inactive Customers", customers: "1,954 customers", pair: "Roses Regency, then Regency teacup", strength: "In 75% of orders with Roses Regency, 11 times the usual rate" },
-    { segment: "Frequent Mid-to-High Value", customers: "236 customers", pair: "Roses Regency, then Regency teacup", strength: "In 82% of orders with Roses Regency, 17 times the usual rate" },
-    { segment: "Loyal High-Value", customers: "9 customers", pair: "Babushka notebook, then drawer knob, bag, and tin", strength: "In 46% of orders with the notebook, 4 times the usual rate" },
-    { segment: "VIP and Wholesale", customers: "5 customers", pair: "Baking items and Regency cake stand, then Roses Regency and napkins", strength: "In every order with the first two, but only about 6 orders had them" },
+    { pair: "Cake tin, then storage tin", segment: "Casual Buyers", strength: "3.4 times the usual rate" },
+    { pair: "Tissue, then cake case", segment: "Inactive Customers", strength: "3.3 times the usual rate" },
+    { pair: "Plate, then bowl", segment: "Frequent Mid-to-High Value", strength: "3.1 times the usual rate" },
+    { pair: "Tin, then cushion", segment: "Loyal High-Value", strength: "4.1 times the usual rate" },
   ],
-  limitations: [
-    {
-      title: "Not Every Order Was Mined",
-      description:
-        "To keep the runs manageable, the two segments with the most orders used only their first 1,000 orders. Combinations that sell later in the year may be missing.",
-    },
-    {
-      title: "Two Very Small Segments",
-      description: "The top two segments have nine and five customers, so their combinations describe those few buyers rather than a wider group.",
-    },
-    {
-      title: "Not Tried in a Shop",
-      description: "The combinations are candidates for bundles and cross-selling. Nobody has tested whether promoting them raises sales.",
-    },
-  ],
+  anomalies: {
+    title: "What Stands Out",
+    paragraphs: [
+      "Both methods agreed on 47 rules. Whether a pair stands out depends on who is buying. A bag with a lunch bag is normal for inactive customers, at 5.6% of their orders, but unusual for frequent ones, at 12.0%.",
+      "Unusual does not mean wrong. Many flagged pairs are simply very popular, so the list is a starting point for a manual review.",
+    ],
+  },
+  limitations: {
+    title: "Limitations",
+    paragraphs: [
+      "The data does not say which purchases are truly unusual, so we could not measure how accurate the detection is. The loyal segment has only 19 customers, and its rules may not apply to others.",
+      "Not every product category was checked by hand, and nobody has tested whether promoting these pairs raises sales.",
+    ],
+  },
 };

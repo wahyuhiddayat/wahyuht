@@ -31,8 +31,6 @@ module.exports = {
         ink: 'rgb(var(--ink) / <alpha-value>)',
         muted: 'rgb(var(--muted) / <alpha-value>)',
         hairline: 'rgb(var(--hairline) / <alpha-value>)',
-        vectorless: 'rgb(var(--vectorless) / <alpha-value>)',
-        vector: 'rgb(var(--vector) / <alpha-value>)',
       },
     },
   },

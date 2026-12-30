@@ -1,46 +1,39 @@
-export type ComparedValue = {
-  name: string;
-  value: number;
-  /** The value as printed at the end of its bar. */
-  label: string;
-  /** Draws the bar in ink instead of gray, for the value the chart is about. */
-  isEmphasized?: boolean;
-  /** Tailwind background class for values that own a color; replaces the gray or ink bar. */
-  barColor?: string;
-};
-
 export type BarComparisonProps = {
-  title: string;
-  note: string;
+  /** What is measured and on what, shown under the bars. */
+  caption: string;
   /** The value that fills the whole bar width. */
   scaleMaximum: number;
-  values: ComparedValue[];
+  values: {
+    name: string;
+    value: number;
+    /** The value as printed at the end of its bar. */
+    label: string;
+    /** Draws the bar in ink instead of gray, for the value the chart is about. */
+    isEmphasized?: boolean;
+  }[];
 };
 
-/** Compares a few values on one measure, with a named and labeled bar for each. */
-export default function BarComparison({ title, note, scaleMaximum, values }: BarComparisonProps) {
+/** Compares a few values on one measure with thin labeled bars and a caption, like the photos have. */
+export default function BarComparison({ caption, scaleMaximum, values }: BarComparisonProps) {
   return (
-    <figure>
-      <figcaption>
-        <h3>{title}</h3>
-        <p className="mt-1 text-sm text-muted">{note}</p>
-      </figcaption>
-      <ul className="mt-5 space-y-4">
-        {values.map(({ name, value, label, isEmphasized, barColor = isEmphasized ? "bg-ink" : "bg-muted" }) => (
-          <li key={name}>
-            <span className="text-sm text-ink">{name}</span>
+    <figure className="text-sm">
+      <ul className="space-y-3">
+        {values.map(({ name, value, label, isEmphasized }) => (
+          <li key={name} className="sm:grid sm:grid-cols-[13rem_1fr] sm:items-center">
+            <span>{name}</span>
             {/* The right padding keeps room for the value beside a full-width bar */}
-            <span className="mt-1.5 flex items-center pr-32">
+            <span className="flex items-center pr-28">
               <span
                 aria-hidden="true"
-                className={`h-4 shrink-0 rounded-r ${barColor}`}
-                style={{ width: `${(value / scaleMaximum) * 100}%`, minWidth: "2px" }}
+                className={`h-2 shrink-0 ${isEmphasized ? "bg-ink" : "bg-muted/60"}`}
+                style={{ width: `${(value / scaleMaximum) * 100}%` }}
               />
-              <span className="ml-2.5 whitespace-nowrap font-medium leading-4 text-ink">{label}</span>
+              <span className="ml-2.5 whitespace-nowrap tabular-nums">{label}</span>
             </span>
           </li>
         ))}
       </ul>
+      <figcaption className="mt-4 max-w-[30rem] leading-snug text-muted">{caption}</figcaption>
     </figure>
   );
 }

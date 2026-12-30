@@ -1,11 +1,23 @@
 import type { ReactNode } from "react";
 
-/** Spaces one titled section from the one above it, without a rule between them. */
-export default function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+type SectionProps = {
+  title: string;
+  paragraphs: string[];
+  /** A figure or list that follows the text. */
+  children?: ReactNode;
+};
+
+/** One titled part of a project article. */
+export default function Section({ title, paragraphs, children }: SectionProps) {
   return (
-    <section id={id} className="scroll-mt-16 pt-20 lg:pt-28">
+    <section className="pt-12">
       <h2>{title}</h2>
-      <div className="mt-8 lg:mt-10">{children}</div>
+      <div className="mt-3 space-y-4 text-ink/80">
+        {paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+      {children && <div className="mt-8">{children}</div>}
     </section>
   );
 }

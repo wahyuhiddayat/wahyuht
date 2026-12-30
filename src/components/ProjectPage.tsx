@@ -7,117 +7,62 @@ type ProjectPageProps = {
   /** The page's own path, as set in `pagePath` of its projects entry. */
   path: string;
   title: string;
+  /** What kind of project it was, where, and when. */
+  byline: string;
   /** What was done and what came out of it, in two or three sentences. */
   lead: string;
-  facts: { label: string; value: string }[];
-  /** Outside links, most useful first; the first one is the solid button. */
+  /** Slides, code, and other places to look further, most useful first. */
   links: { label: string; url: string }[];
-  /** The project's main result or a picture of it, shown before any explanation. */
-  visual: ReactNode;
-  /** The story, as `Section` blocks. */
+  /** The story, as `Section` blocks, with an opening picture before them if there is one. */
   children: ReactNode;
 };
 
-/** Points to the next project that has its own page and to Wahyu's email, so no project page is a dead end. */
-function ProjectPageEnd({ path }: Pick<ProjectPageProps, "path">) {
+/** Finds the next project that has its own page, going back to the first after the last. */
+function findNextProject(path: string) {
   const projectsWithPages = projectsData.filter(({ pagePath }) => pagePath);
   const position = projectsWithPages.findIndex(({ pagePath }) => pagePath === path);
-  const nextProject = projectsWithPages[(position + 1) % projectsWithPages.length];
-
-  return (
-    <aside className="mb-6 mt-20 grid gap-8 rounded-md bg-hairline/25 p-6 md:grid-cols-2 md:p-10 lg:mb-8 lg:mt-28 lg:p-14">
-      {nextProject?.pagePath && nextProject.pagePath !== path && (
-        <div>
-          <p className="text-muted">Next project</p>
-          <p className="mt-1 text-xl font-semibold leading-snug lg:text-2xl">
-            <Link href={nextProject.pagePath} className="text-link">
-              {nextProject.title}
-            </Link>
-          </p>
-        </div>
-      )}
-      <div>
-        <p className="text-muted">Questions about this one?</p>
-        <p className="mt-1 text-xl font-semibold leading-snug lg:text-2xl">
-          <a href={`mailto:${personalData.email}`} className="text-link break-all">
-            {personalData.email}
-          </a>
-        </p>
-      </div>
-    </aside>
-  );
+  return projectsWithPages[(position + 1) % projectsWithPages.length];
 }
 
-/** Frames every project page the same way: summary and facts, the main visual, the story, then where to go next. */
-export default function ProjectPage({ path, title, lead, facts, links, visual, children }: ProjectPageProps) {
+/** Sets a project as a plain article in one column, starting where the home page's text starts. */
+export default function ProjectPage({ path, title, byline, lead, links, children }: ProjectPageProps) {
+  const nextProject = findNextProject(path);
+
   return (
-    <article>
-      <header className="pt-6 lg:pt-8">
-        <Link href="/#projects" className="text-link inline-block py-2 text-sm">
+    <div className="pt-6 lg:grid lg:grid-cols-12 lg:gap-x-8 lg:pt-14">
+      <div className="lg:col-span-3">
+        <Link href="/#projects" className="text-link inline-block py-2 text-sm lg:py-0 lg:leading-8">
           Back to projects
         </Link>
-        <h1 className="mt-4 max-w-[56rem] text-balance">{title}</h1>
-        <div className="columns mt-6 gap-y-8 lg:mt-8">
-          <div className="md:col-span-2">
-            <p className="max-w-[38rem] text-ink/80">{lead}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {links.map(({ label, url }, position) => (
-                <a
-                  key={label}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={position === 0 ? "button-solid" : "button-outline"}
-                >
-                  {label}
-                </a>
-              ))}
-            </div>
-          </div>
-          <dl className="grid content-start gap-3 text-sm">
-            {facts.map(({ label, value }) => (
-              <div key={label}>
-                <dt className="text-muted">{label}</dt>
-                <dd className="text-base text-ink">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </header>
-      <div className="mt-10 lg:mt-12">
-        {/* Keeps the heading order intact when the visual has its own h3 titles */}
-        <h2 className="sr-only">Overview</h2>
-        {visual}
       </div>
-      {children}
-      <ProjectPageEnd path={path} />
-    </article>
-  );
-}
-
-/** Lists titled notes in three equal columns. */
-export function NoteColumns({ notes }: { notes: { title: string; description: string }[] }) {
-  return (
-    <div className="columns gap-y-6">
-      {notes.map(({ title, description }) => (
-        <div key={title}>
-          <h3>{title}</h3>
-          <p className="mt-2 max-w-[36rem] text-ink/80">{description}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/** Sets running text at a comfortable reading width. */
-export function Paragraphs({ paragraphs }: { paragraphs: string[] }) {
-  return (
-    <div className="space-y-4">
-      {paragraphs.map((paragraph) => (
-        <p key={paragraph} className="max-w-[40rem] text-ink/80">
-          {paragraph}
-        </p>
-      ))}
+      <article className="mt-4 max-w-[38rem] lg:col-span-7 lg:mt-0 xl:col-span-6">
+        <h1 className="text-balance">{title}</h1>
+        <p className="mt-1 text-sm text-muted">{byline}</p>
+        <p className="mt-6">{lead}</p>
+        <ul className="mt-4 flex flex-wrap gap-x-6">
+          {links.map(({ label, url }) => (
+            <li key={label}>
+              <a href={url} target="_blank" rel="noopener noreferrer" className="text-link inline-block py-1">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {children}
+        <footer className="pt-16">
+          <p>
+            Next up is{" "}
+            <Link href={nextProject.pagePath ?? "/#projects"} className="text-link">
+              {nextProject.title}
+            </Link>
+            . If you have a question about this one, email me at{" "}
+            <a href={`mailto:${personalData.email}`} className="text-link">
+              {personalData.email}
+            </a>
+            .
+          </p>
+        </footer>
+      </article>
     </div>
   );
 }

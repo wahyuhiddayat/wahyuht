@@ -33,7 +33,7 @@ export const projectsData: ProjectDetail[] = [
   {
     title: tebeiData.title,
     featured: true,
-    description: "A group project that finds a photo among 31,783 from a description in English or Indonesian. I compared 26 search setups and kept one image model, which put the right photo in the top 10 for 74.8% of test queries, up from 47.7%.",
+    description: "A group project that finds a photo among 31,783 from a description in English or Indonesian. I compared 26 search setups and kept one image model, which put the right photo in the top 10 for 74.8% of test queries.",
     date: "2026",
     skills: ["Python", "FastAPI", "SigLIP 2", "Qdrant", "Docker"],
     pagePath: tebeiData.path
@@ -77,12 +77,12 @@ export const projectsData: ProjectDetail[] = [
   {
     title: retailData.title,
     featured: true,
-    description: "In a year of orders from an online gift shop, I mined product combinations with FP-Growth to find bundle and cross-sell candidates for each of five customer segments. I also built a Streamlit dashboard that shows the team's segments, product combinations, and anomalies in one place.",
+    description: "A group project on what an online gift shop's customers buy together. I cleaned a year of orders and mined 1,275 rules with FP-Growth, one customer segment at a time. In the three largest segments, 95% to 100% of them also held for customers they were not mined from.",
     date: "2025",
-    skills: ["Python", "FP-Growth", "Streamlit", "pandas"],
+    skills: ["Python", "FP-Growth", "scikit-learn", "pandas"],
     pagePath: retailData.path,
     links: {
-      website: "https://outlier-data.streamlit.app/",
+      website: "https://wahyuhiddayat.github.io/anomaly-detection-in-customer-purchasing-pattern/dashboard/",
       github: "https://github.com/wahyuhiddayat/anomaly-detection-in-customer-purchasing-pattern"
     }
   },

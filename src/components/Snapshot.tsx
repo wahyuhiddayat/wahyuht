@@ -9,11 +9,13 @@ type SnapshotProps = {
   photo: Photo;
   /** Tailwind aspect ratio of the crop on the page; the opened photo is never cropped. */
   ratio: string;
+  /** Outlines the picture, keeps its top when cropped, and loads it at article width. */
+  isScreenshot?: boolean;
   className?: string;
 };
 
 /** Shows a photo with its caption under it, and opens the whole photo when pressed. */
-export default function Snapshot({ photo, ratio, className = "" }: SnapshotProps) {
+export default function Snapshot({ photo, ratio, isScreenshot, className = "" }: SnapshotProps) {
   const [isOpen, setIsOpen] = useState(false);
   const { src, alt, caption } = photo;
 
@@ -23,9 +25,15 @@ export default function Snapshot({ photo, ratio, className = "" }: SnapshotProps
         type="button"
         aria-label={`Open photo: ${caption}`}
         onClick={() => setIsOpen(true)}
-        className={`relative block w-full cursor-zoom-in overflow-hidden bg-hairline outline-offset-4 ${ratio}`}
+        className={`relative block w-full cursor-zoom-in overflow-hidden bg-hairline outline-offset-4 ${isScreenshot ? "border border-hairline" : ""} ${ratio}`}
       >
-        <Image src={src} alt={alt} fill sizes="(min-width: 1280px) 24rem, (min-width: 640px) 33vw, 50vw" className="object-cover" />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={isScreenshot ? "(min-width: 640px) 38rem, 100vw" : "(min-width: 1280px) 24rem, (min-width: 640px) 33vw, 50vw"}
+          className={`object-cover ${isScreenshot ? "object-top" : ""}`}
+        />
       </button>
       <figcaption className="mt-2 text-pretty">{caption}</figcaption>
       {isOpen &&
