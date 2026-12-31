@@ -42,7 +42,7 @@ export const projectsData: ProjectDetail[] = [
   {
     title: cvScorerData.title,
     featured: true,
-    description: "This group project for the Cloud Computing course is a web app that checks how well a CV matches a job description. It returns a match score, a short summary, missing skills, and a project idea to practice them. I built the AI service, which uses Gemini 2.5 Flash to compare the two. We ran the backend on AWS with EC2, Lambda, and S3.",
+    description: "This group project for the Cloud Computing course is a web app that evaluates how well a CV matches a job description. It returns a match score, a short summary, the missing skills, and a project idea for practicing them. I built the AI service with Gemini 2.5 Flash, and the backend ran on AWS with EC2, Lambda, and S3.",
     date: "2025",
     skills: ["Python", "FastAPI", "Gemini", "AWS", "Kubernetes", "Docker"],
     pagePath: cvScorerData.path

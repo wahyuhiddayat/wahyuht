@@ -3,9 +3,9 @@ export const cvScorerData = {
   path: "/projects/cv-scorer",
   title: "CV Scorer: Cloud-Based AI Resume Evaluation",
   metaDescription:
-    "A group project that checks how well a CV matches a job description, with a FastAPI backend on AWS and an AI service built on Gemini 2.5 Flash.",
+    "A group project that evaluates how well a CV matches a job description, with a FastAPI backend on AWS and an AI service built on Gemini 2.5 Flash.",
   byline: "Group project for the Cloud Computing course at the Faculty of Computer Science, Universitas Indonesia (2025)",
-  lead: "CV Scorer is a web app that checks how well a CV matches a job description. Users upload a PDF and paste the job description, and the app returns a match score, a short summary, missing skills, and a project idea to practice them. I built the AI service, which uses Gemini 2.5 Flash to compare the two. My teammates built the rest of the app and its deployment on AWS.",
+  lead: "CV Scorer is a web app that evaluates how well a CV matches a job description. Users upload a PDF and paste the job description, and the app returns a match score, a short summary, the missing skills, and a project idea for practicing them. I built the AI service, which uses Gemini 2.5 Flash to compare the CV with the job description. My teammates built the rest of the app and deployed it on AWS.",
   links: [
     { label: "Slides (PDF, in Indonesian)", url: "/slides/cv-scorer-slides.pdf" },
     { label: "Backend code", url: "https://github.com/komputasi-awan/tk-kowan" },
@@ -15,41 +15,51 @@ export const cvScorerData = {
     src: "/images/projects/cv-scorer-missing-skills.webp",
     alt: "A fictional CV with Python, FastAPI, PostgreSQL, Redis, Docker, and Django highlighted, next to a match score of 70 out of 100 and four missing skills: AWS, Kubernetes, message queues, and monitoring tools",
     caption:
-      "This is the result for a fictional CV and a backend engineer job. The highlighted skills are the ones the job asks for.",
+      "This is the result for a fictional CV and a backend engineer job. Skills highlighted in the CV match the job description.",
   },
   problem: {
     title: "The Problem",
     paragraphs: [
-      "Applicants often fail the first screening because their CV does not cover what the job asks for, and it is hard for them to see what is missing. Companies have the opposite problem, since reading many CVs takes time and can be subjective.",
-      "We wanted one upload to show how well a CV fits a job and what to work on next.",
+      "Applicants often fail the first screening because their CV does not cover the job requirements, and it can be hard for them to tell what is missing. For companies, reviewing many CVs takes time and can be subjective. We wanted a single upload to show how well a CV fits a job and which skills to work on next.",
     ],
   },
   approach: {
     title: "What We Did",
-    paragraphs: [
-      "We split the app across several services, so each one did the job it was suited for:",
-    ],
+    paragraphs: ["We used a different cloud service for each part of the app:"],
   },
   services: [
-    { name: "Vercel and Firebase", explanation: "Vercel hosted the Next.js frontend, and Firebase Authentication handled login with email or Google." },
-    { name: "Amazon EC2", explanation: "The FastAPI backend ran as two replicas on a k3s cluster, a lightweight version of Kubernetes." },
-    { name: "AWS Lambda", explanation: "A separate function extracted the text from the PDF, outside the main server." },
-    { name: "Amazon S3", explanation: "A private bucket stored the CVs in one folder per user. A file could only be opened through a temporary link that expired after one hour." },
+    {
+      name: "Vercel and Firebase",
+      explanation: "Vercel hosted the Next.js frontend, and Firebase Authentication handled login with email or Google.",
+    },
+    {
+      name: "Amazon EC2",
+      explanation: "The FastAPI backend ran as two replicas on k3s, a lightweight Kubernetes distribution.",
+    },
+    {
+      name: "AWS Lambda",
+      explanation: "A serverless function extracted the text from the PDF, so this work did not run on the main server.",
+    },
+    {
+      name: "Amazon S3",
+      explanation:
+        "A private bucket stored the CVs in a separate folder for each user. Files could only be opened through presigned URLs that expired after one hour.",
+    },
   ],
   deployment:
-    "GitHub Actions deployed the backend on every push to main. It built a Docker image, uploaded it to Docker Hub, and restarted the replicas.",
+    "Every push to the main branch triggered GitHub Actions, which built a Docker image, pushed it to Docker Hub, and updated the backend.",
   aiService: {
     title: "The AI Service",
     paragraphs: [
-      "The results page needs the same four fields every time, but a language model returns free text. My prompt therefore asks Gemini for a fixed JSON structure with a score from 0 to 100, a summary of two or three sentences, up to five missing skills, and one project recommendation.",
-      "Gemini can still ignore those instructions, so the code checks the response. It removes Markdown code fences, converts the score to an integer, and keeps at most five skills.",
-      "The service also separates two kinds of failure. The API returns a 502 error when Gemini's response is not valid JSON, and a 503 error when the request to Gemini fails.",
+      "The results page needed the same four fields every time, while an LLM can return text in any format. I wrote a prompt that asked Gemini for a fixed JSON structure with a score between 0 and 100, a summary of two or three sentences, up to five missing skills, and one project recommendation.",
+      "Gemini could still ignore those instructions, so the service cleaned up each response before returning it. It removed Markdown code fences, converted the score to an integer, and kept at most five skills.",
+      "Errors were also handled separately. The API returned a 502 error if Gemini's response was not valid JSON, and a 503 error if Gemini was unavailable or rejected the request.",
     ],
   },
   limitations: {
     title: "Limitations",
     paragraphs: [
-      "We did not measure how accurate the scores are, and the same CV can get a different score when it is analyzed again. If no text can be extracted from a PDF, the app still returns a score. The API also does not check the user's login token, so checking it would be the first thing to fix before real use.",
+      "We did not measure how accurate the scores are, and the same CV can get a different score when it is analyzed again. The app also returns a score when no text can be extracted from the PDF. The API does not verify the user's login token, which would need to be fixed before real use.",
     ],
   },
 };
