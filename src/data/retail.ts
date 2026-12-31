@@ -33,7 +33,7 @@ export const retailData = {
     title: "What We Did",
     paragraphs: [
       "I prepared the 541,909 rows of data and matched 7,234 cancellations to their original purchases. One customer, for example, canceled a £168,470 purchase after 12 minutes and would otherwise have ranked fourth by spending. I also grouped the products into 259 categories, so teacups in different colors count as the same item.",
-      "The analysis had three steps:",
+      "We followed CRISP-DM, a standard process for data mining projects. The analysis had three steps:",
     ],
   },
   steps: [
