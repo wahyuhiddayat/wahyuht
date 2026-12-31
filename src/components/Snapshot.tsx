@@ -11,11 +11,13 @@ type SnapshotProps = {
   ratio: string;
   /** Outlines the picture, keeps its top when cropped, and loads it at article width. */
   isScreenshot?: boolean;
+  /** Loads the picture right away, for the one that opens a page. */
+  isOpening?: boolean;
   className?: string;
 };
 
 /** Shows a photo with its caption under it, and opens the whole photo when pressed. */
-export default function Snapshot({ photo, ratio, isScreenshot, className = "" }: SnapshotProps) {
+export default function Snapshot({ photo, ratio, isScreenshot, isOpening, className = "" }: SnapshotProps) {
   const [isOpen, setIsOpen] = useState(false);
   const { src, alt, caption } = photo;
 
@@ -31,6 +33,7 @@ export default function Snapshot({ photo, ratio, isScreenshot, className = "" }:
           src={src}
           alt={alt}
           fill
+          loading={isOpening ? "eager" : "lazy"}
           sizes={isScreenshot ? "(min-width: 640px) 38rem, 100vw" : "(min-width: 1280px) 24rem, (min-width: 640px) 33vw, 50vw"}
           className={`object-cover ${isScreenshot ? "object-top" : ""}`}
         />

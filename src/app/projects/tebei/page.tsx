@@ -7,24 +7,43 @@ import { createProjectMetadata } from "@/lib/project-metadata";
 
 export const metadata = createProjectMetadata(tebeiData);
 
-const SCREENSHOT_RATIO = "aspect-[2400/1558]";
-
 /** Shows how measuring every part of the search led to a simple and fast one. */
 export default function TebeiPage() {
-  const { path, title, byline, lead, links, screenshot, problem, approach, results, techniqueComparison, harderSearches, app, photoSearchScreenshot, limitations } =
+  const { path, title, byline, lead, links, picture, problem, approach, techniques, testSetup, results, techniqueComparison, harderSearches, app, demo, limitations } =
     tebeiData;
 
   return (
     <ProjectPage path={path} title={title} byline={byline} lead={lead} links={links}>
-      <Snapshot photo={screenshot} ratio={SCREENSHOT_RATIO} isScreenshot className="mt-8" />
+      <Snapshot photo={picture} ratio="aspect-video" isScreenshot isOpening className="mt-8" />
       <Section {...problem} />
-      <Section {...approach} />
+      <Section {...approach}>
+        <div className="-mt-4 space-y-4 text-ink/80">
+          <ul className="list-disc space-y-3 pl-5">
+            {techniques.map((technique) => (
+              <li key={technique}>
+                <p>{technique}</p>
+              </li>
+            ))}
+          </ul>
+          {testSetup.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </Section>
       <Section {...results}>
         <BarComparison {...techniqueComparison} />
+        <div className="mt-8 space-y-4 text-ink/80">
+          {harderSearches.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
       </Section>
-      <Section {...harderSearches} />
       <Section {...app}>
-        <Snapshot photo={photoSearchScreenshot} ratio={SCREENSHOT_RATIO} isScreenshot />
+        <div className="grid gap-x-4 gap-y-6 sm:grid-cols-2">
+          {demo.map((step) => (
+            <Snapshot key={step.src} photo={step} ratio="aspect-[2400/1553]" isScreenshot />
+          ))}
+        </div>
       </Section>
       <Section {...limitations} />
     </ProjectPage>

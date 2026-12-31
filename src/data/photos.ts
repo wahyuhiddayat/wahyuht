@@ -7,7 +7,7 @@ export interface Photo {
 
 /** The few photos beside the introduction. */
 export const openingPhotos: Photo[] = [
-  { src: "/images/photos/cafe.webp", alt: "Wahyu at a coffee shop table, looking out of the window", caption: "kinda like this one" },
+  { src: "/images/photos/cafe.webp", alt: "Wahyu at a coffee shop table, looking out of the window", caption: "at a coffee shop" },
   { src: "/images/photos/rainy-ride.webp", alt: "Rain on a windshield in evening traffic, seen from the back seat", caption: "a rainy night in Jakarta" },
   { src: "/images/photos/graduation-dark-hall.webp", alt: "Wahyu in a graduation stole sitting on a curved sculpture in a dark hall", caption: "found some good light" },
   { src: "/images/photos/almost-everyone.webp", alt: "A flash photo of Wahyu, half out of frame, with three teammates from Telkom", caption: "my team at Telkom" },

@@ -8,8 +8,8 @@ export const personalData = {
   bio: "My experience includes data analysis, developing and evaluating machine learning models, building AI-based applications, and working on business analysis and process improvement. Within AI, I've focused on natural language processing, large language models, and information retrieval. I'm also interested in how data and technology can be used to understand business needs and support decision-making.",
   /** Opens the home page, one paragraph per item. */
   intro: [
-    "I'm a data scientist at GoTo, where I research LLM chatbots for GoPay. Before that I worked on AI at Telkom, software at Badr Interactive, and a legal chatbot at Lexin.",
-    "When I'm not coding, I'm probably at a coffee shop or exploring new\u00a0tech.\u00a0☕️",
+    "I'm a data science intern at GoTo, where I work on agentic AI for GoPay's customer service chatbot. Before that, I worked on AI and sales analytics at Telkom, medical imaging software at Badr Interactive, and a legal RAG chatbot at Lexin.",
+    "I studied computer science at Universitas Indonesia and wrote my thesis on LLM-based retrieval for legal documents.",
   ],
   socials: [
     { label: "GitHub", url: "https://github.com/wahyuhiddayat" },

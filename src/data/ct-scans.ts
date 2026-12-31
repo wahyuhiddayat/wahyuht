@@ -3,56 +3,57 @@ export const ctScansData = {
   path: "/projects/recognizing-organs-in-ct-scans",
   title: "Recognizing Organs in CT Scans",
   metaDescription:
-    "A group project that trained seven neural networks from scratch to name 11 organs in CT images, and looked into why a high validation score did not hold on new scans.",
-  lead: "Our team trained seven neural networks from scratch to name 11 organs in small CT images. I built the baseline and ResNet-34, which scored highest and placed us 2nd of 6 teams, although its score fell on scans from a different source.",
-  byline: "Group project at Universitas Indonesia, 2025",
+    "A group project that trained seven neural networks from scratch to recognize 11 organs in CT images, and looked into why the score dropped on the final test.",
+  byline: "Group project for the Deep Learning course at the Faculty of Computer Science, Universitas Indonesia (2025)",
+  lead: "We trained seven neural networks from scratch to recognize 11 organs in small CT images. I built the baseline CNN and ResNet-34, which had the highest score of our networks and placed our team 2nd of 6 in the class Kaggle competition. Its macro F1 dropped from 0.974 on validation to 0.896 on the final test, probably because the test scans came from a different source.",
   links: [{ label: "Slides (PDF)", url: "/slides/ct-scan-slides.pdf" }],
+  picture: {
+    src: "/images/projects/ct-scan-sides.webp",
+    alt: "CT images of a left and right femur, kidney, and lung. ResNet-34 mixed up the sides of 96 femurs, 39 kidneys, and 6 lungs, which is 141 of its 206 mistakes",
+    caption:
+      "Left and right organs look almost the same, and most of ResNet-34's validation mistakes confuse the two sides. The image counts in the course dataset match MedMNIST v2, which was cropped from the LiTS CT scans.",
+  },
   problem: {
     title: "The Problem",
     paragraphs: [
-      "Each image shows one organ from one of three directions, so the same kidney can look very different from above and from the side. Left and right organs, on the other hand, look almost the same.",
-      "The course asked for networks trained from scratch, without weights learned from other images. We had 61,468 labeled images, with almost five times as many livers as right femurs, so we compared networks by macro F1, which counts every organ equally.",
+      "Each image shows one organ from one of three viewing directions (axial, coronal, or sagittal). The same kidney can look very different in each direction, while a left and a right kidney look almost the same.",
+      "The course required every network to be trained from scratch, without pretrained weights. We had 61,468 labeled images, with almost five times as many of the liver as of the right femur. We therefore compared the networks by macro F1, which gives every organ equal weight.",
     ],
   },
   approach: {
-    title: "What I Did",
+    title: "What We Did",
     paragraphs: [
-      "I started with a simple network with three convolution layers. It already reached 0.961, which set the score to beat. Then I used Optuna to try five combinations of settings for ResNet-34 and trained the best one for 50 epochs, which reached 0.974.",
-      "ResNet is known for the shortcuts between its layers, so I also trained it without them. It took 15 epochs instead of 6 to pass 0.90, but the best scores were almost equal. The newer networks my teammates trained did not beat it either.",
+      "We used the same split for every network, with 80% of the images for training and 20% for validation. My teammates trained AlexNet, MMCAlexNet, DenseNet-121, DenseNet-201, and EfficientNet-B0.",
+      "I started with a simple CNN with three convolution layers as the baseline, and it reached a macro F1 of 0.961. For ResNet-34, I used Optuna to test five combinations of hyperparameters and trained the best one for 50 epochs. It reached 0.974, the highest validation score of all seven networks.",
+      "I also ran an ablation study on the shortcut connections in ResNet-34. Without them, the network needed 15 epochs to pass 0.90, compared with 6 epochs with them. After 25 epochs, the best scores were almost equal at 0.953 without shortcuts and 0.952 with them. In this test, the shortcuts mainly made training faster.",
     ],
   },
   sides: {
-    title: "Left or Right",
+    title: "Left and Right Mistakes",
     paragraphs: [
-      "Of ResNet-34's 206 mistakes on our validation images, 141 named the right organ on the wrong side, mostly the femurs. All five networks we compared in detail had the same problem, so choosing another design would not solve it.",
+      "ResNet-34 made 206 mistakes on 12,294 validation images. In 141 of them, it named the right organ but the wrong side, and 96 of those were femurs. The other four networks we compared in detail also confused the left and right femurs more than any other pair, so switching between these networks would not solve the problem.",
     ],
   },
-  sidePairs: {
-    organs: ["Femur", "Kidney", "Lung"],
-    caption:
-      "Each organ with its left side first. ResNet-34 mixed up 96 femurs, 39 kidneys, and 6 lungs. The images come from the course dataset, which matches MedMNIST v2 and its LiTS scans.",
-  },
   scoreDrop: {
-    title: "Why the Score Fell",
+    title: "Why the Score Dropped",
     paragraphs: [
-      "All six teams in the class competition lost between 0.05 and 0.10 on the final test. The image counts match a public dataset, MedMNIST, whose test images come from a separate collection of scans.",
-      "Our validation images came from the same collection as the training images, probably even the same patients. They showed how well a network handles familiar scans, not new ones. Next time I would keep whole scans out of training.",
+      "The Kaggle competition scored about 25% of the test images on a public leaderboard and the rest in the final test. All six teams scored 0.05 to 0.10 lower on the final test than on the public leaderboard.",
+      "The likely reason is the source of the scans. The image counts match MedMNIST v2, where the validation images come from the same collection of CT scans as the training images and the test images come from a separate one. Our own validation images were also split from the training collection and probably included the same patients. Our validation score therefore did not show how well the networks handle scans from a new source. Next time, we would keep whole CT scans out of training for validation.",
     ],
   },
   scores: {
-    caption: "Macro F1 of ResNet-34 on three sets of images. A score of 1 is perfect.",
+    caption: "The chart shows the macro F1 of ResNet-34 on three sets of images. A score of 1 means every image was named correctly.",
     scaleMaximum: 1,
     values: [
-      { name: "Our validation images", value: 0.9744, label: "0.974" },
-      { name: "Public part of the test", value: 0.9627, label: "0.963" },
+      { name: "Validation", value: 0.9744, label: "0.974" },
+      { name: "Public leaderboard", value: 0.9627, label: "0.963" },
       { name: "Final test", value: 0.8964, label: "0.896", isEmphasized: true },
     ],
   },
   limitations: {
     title: "Limitations",
     paragraphs: [
-      "Each main setup was trained once, and each of us chose our own settings. Small gaps between networks may be chance, and the scores compare complete setups rather than the designs alone.",
-      "This was a course project on small, cropped images. It names an organ and says nothing about a patient's health.",
+      "Each main configuration was trained once, so small differences between networks may be due to chance. Each of us also chose our own training settings, so the scores compare complete configurations and cannot show the effect of the network design alone. The models only name the organ in a small, cropped image and do not detect disease.",
     ],
   },
 };

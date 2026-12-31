@@ -51,7 +51,7 @@ export default function ProjectPage({ path, title, byline, lead, links, children
         {children}
         <footer className="pt-16">
           <p>
-            Next up is{" "}
+            The next project is{" "}
             <Link href={nextProject.pagePath ?? "/#projects"} className="text-link">
               {nextProject.title}
             </Link>
