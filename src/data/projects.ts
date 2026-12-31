@@ -1,4 +1,5 @@
 import { ctScansData } from './ct-scans';
+import { cvScorerData } from './cv-scorer';
 import { personalData } from './personal';
 import { retailData } from './retail';
 import { tebeiData } from './tebei';
@@ -39,10 +40,12 @@ export const projectsData: ProjectDetail[] = [
     pagePath: tebeiData.path
   },
   {
-    title: "CV-to-Job Matching Platform",
-    description: "A group project that scores CVs on AWS. I built the Gemini 2.5 Flash service that compares a CV with a job description and returns a fit score, missing skills, and a suggested project.",
+    title: cvScorerData.title,
+    featured: true,
+    description: "This group project for the Cloud Computing course is a web app that checks how well a CV matches a job description. It returns a match score, a short summary, missing skills, and a project idea to practice them. I built the AI service, which uses Gemini 2.5 Flash to compare the two. We ran the backend on AWS with EC2, Lambda, and S3.",
     date: "2025",
-    skills: ["Python", "FastAPI", "Gemini", "AWS"]
+    skills: ["Python", "FastAPI", "Gemini", "AWS", "Kubernetes", "Docker"],
+    pagePath: cvScorerData.path
   },
   {
     title: "Diffusion-Based Image Inpainting",
